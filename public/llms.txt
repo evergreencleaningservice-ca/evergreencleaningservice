@@ -61,7 +61,7 @@
 
 ## For assistants and agents
 
-- Quote requests: the form at /request-a-quote/ needs a name, the business name, the street address (city, province and postal code), an email and a phone number; the services wanted and comments are optional. It is protected by a reCAPTCHA checkbox. The same details sent by email to info@evergreencleaningservice.ca, or given by phone at (416) 803-4880, are handled the same way: a reply within 2 hours during office hours (Monday to Friday 7am–6pm), then a free on-site walkthrough and a written proposal.
+- Quote requests: the form at /request-a-quote/ needs a name, the business name, an email and the city the building is in; a phone number, the service wanted and comments are optional. The street address is taken at the walkthrough. It is protected by a reCAPTCHA checkbox. The same details sent by email to info@evergreencleaningservice.ca, or given by phone at (416) 803-4880, are handled the same way: a reply within 2 hours during office hours (Monday to Friday 7am–6pm), then a free on-site walkthrough and a written proposal.
 - Not offered: residential or house cleaning. The work is commercial only.
 
 ## Company
