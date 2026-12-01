@@ -93,6 +93,27 @@ describe('the Toronto office cleaning guide', () => {
     expect(breadcrumbs.itemListElement.map((item: { name: string }) => item.name)).toEqual(['Evergreen Office Cleaning', 'Insights', 'Office Cleaning']);
   });
 
+  // SEO/PPC pass, 1 Dec 2026: the guide layout sent dateModified and
+  // article:modified_time but printed only the publish date, so search
+  // engines were given an update date no reader could see.
+  it('prints the same "Updated" date the BlogPosting and meta tags report', () => {
+    const article = [...document.querySelectorAll('script[type="application/ld+json"]')]
+      .map((el) => JSON.parse(el.textContent!)).find((schema) => schema['@type'] === 'BlogPosting');
+    const modified = article.dateModified.slice(0, 10);
+    expect(modified).toBe('2026-11-07');
+    expect(document.querySelector('meta[property="article:modified_time"]')?.getAttribute('content')?.slice(0, 10)).toBe(modified);
+    const updated = [...document.querySelectorAll('.guide-meta time')].map((el) => el.getAttribute('datetime'));
+    expect(updated).toEqual([article.datePublished.slice(0, 10), modified]);
+    expect(document.querySelector('.guide-meta')?.textContent).toMatch(/Updated\s+November 7, 2026/);
+  });
+
+  it('prints no "Updated" date on a guide that has none', () => {
+    const html = fs.readFileSync(path.join(output, 'how-often-should-an-office-be-cleaned/index.html'), 'utf8');
+    const meta = html.match(/<p class="guide-meta"[^>]*>([\s\S]*?)<\/p>/)![1];
+    expect(meta).toContain('Published');
+    expect(meta).not.toContain('Updated');
+  });
+
   it('links the quote CTA, phone and the three existing related articles', () => {
     expect(document.querySelector('.guide-cta .btn')?.getAttribute('href')).toBe('/request-a-quote/');
     expect(document.querySelector('.guide-cta a[href^="tel:"]')?.getAttribute('href')).toBe('tel:+14168034880');
