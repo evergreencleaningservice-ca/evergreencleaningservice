@@ -62,6 +62,6 @@ Light switches and vents throughout the building should be cleaned daily, and th
 
 Children are closer to the floor and the furniture than adults, and more of what is on a surface ends up on their hands. Low-residue products, used at the right dilution and rinsed where the label says to, clean effectively without leaving more behind than necessary. Ask your cleaning company which products it uses and why; ours are on our [green clean products](/green-clean-products/) page.
 
-A written checklist like this one, agreed with the school or daycare and followed on every visit, is what lets staff and parents trust that the building is clean. [Contact us](/contact-us/) to set one up for yours.
+A written checklist records the tasks for each visit. [Arrange a walkthrough for your school or daycare](/request-a-quote/) to review room access, hours and staff responsibilities.
 
 Schools are among the buildings Evergreen's [commercial cleaning](/commercial-cleaning/) covers in Toronto and the GTA, and touch-point [disinfection cleaning](/disinfection-cleaning/) can be booked as a one-off or on a schedule.

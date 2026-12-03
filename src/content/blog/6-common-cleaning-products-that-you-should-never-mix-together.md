@@ -58,8 +58,6 @@ You might have heard that countertops or fruits should be sprayed with alternati
 
 Mixed together, they can produce chloroform and other toxic compounds that irritate the eyes, nose and lungs. Bleach should never be mixed with anything other than plain water. Other products like toilet bowl cleaners and window cleaners can contain ingredients like ammonia or acids and should never be combined with bleach. The Canadian Centre for Occupational Health and Safety says the same: do not use bleach with other disinfectants, toilet bowl cleaners, rust removers, acids (including vinegar) or products containing ammonia ([CCOHS, Bleach (Household chlorine) - Working Safely](https://www.ccohs.ca/oshanswers/chemicals/bleach.html)).
 
-_**Stay safe when you’re cleaning or stay super safe and leave the cleaning to the pros at Evergreen Office Cleaning.**_ 
-
-#### [CONTACT US](/contact-us/) today for all of your cleaning needs!
+If your workplace has an approved product list, bring it when you [arrange a cleaning walkthrough](/request-a-quote/). We can review which products belong on each surface.
 
 If you would rather not handle the chemicals at all, Evergreen's [disinfection cleaning](/disinfection-cleaning/) crews clean your workplace's touch points first, then disinfect them, and never mix products.

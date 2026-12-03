@@ -211,7 +211,7 @@ export const locations: Location[] = [
   },
   {
     slug: 'vaughan',
-    updated: '2026-11-07T17:56:48Z', // title cut to 60 characters (SEO re-audit, 7 Nov 2026)
+    updated: '2026-12-03T15:51:11Z', // Clarified product restrictions and disinfection scope
     name: 'Vaughan',
     region: 'Vaughan',
     focus:
@@ -268,8 +268,8 @@ export const locations: Location[] = [
           body: 'Coverage that a property manager or building owner can ask us to show before work starts.',
         },
         {
-          label: 'Products chosen for indoor air',
-          body: 'We use Armstrong ProSeries Green products, certified to UL ECOLOGO standards, which clean and disinfect without leaving a heavy fragrance behind.',
+          label: 'Products for your building',
+          body: 'Tell us about fragrance restrictions and approved products at the walkthrough. We’ll record routine cleaning tasks and any separate disinfection requirements in your written scope.',
         },
       ],
       ctaLabel: 'Schedule an On-Site Vaughan Consultation',

@@ -59,4 +59,4 @@ Evergreen Office Cleaning specializes in providing the highest-quality commercia
 
 ### About Evergreen Office Cleaning
 
-We are a [professional commercial cleaning](/commercial-cleaning/) company based in Toronto, providing a complete range of commercial cleaning services. A clean, dry floor also helps [prevent slips on wet floors](/preventing-slips-trips-falls-in-your-workplace/). We are renowned for our expertise and efficiency. We serve local businesses, offices, and industrial buildings. With our cutting-edge commercial floor cleaning, waxing, stripping, and buffing services, your office floors will be looking as clean as new. [Contact us](/contact-us/) today for more information!
+Our [commercial cleaning](/commercial-cleaning/) crews plan floor care around foot traffic and the time each area needs to dry. A clean, dry floor helps [prevent slips on wet floors](/preventing-slips-trips-falls-in-your-workplace/). [Request a floor care quote](/request-a-quote/) and show us the busiest entrances and worn areas during the walkthrough.

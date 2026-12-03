@@ -89,6 +89,6 @@ None of this needs to happen all at once. The high-touch points above belong in 
 
 Surfaces are only half of it: dust and a neglected HVAC system affect [indoor air quality](/commercial-cleaning-air-quality/) across the whole office.
 
-A professional crew works from a written scope, so nothing on the list depends on someone remembering it. [Contact us](/contact-us/) to talk about yours.
+A written scope tells the crew which shared surfaces to clean and how often. [Request an office walkthrough](/request-a-quote/) to identify the touch points your staff use most.
 
 Evergreen's [disinfection cleaning](/disinfection-cleaning/) cleans these hotspots first and then disinfects them, as a one-off or on a schedule, for workplaces across Toronto and the GTA.

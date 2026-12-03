@@ -38,7 +38,7 @@ faqs:
   - q: "Do you clean treatment rooms?"
     a: "Yes — floors, counters, the exterior surfaces of fixtures and the touch points patients and staff use. What is in scope in each room is agreed with you at the walkthrough, because clinical surfaces and equipment that staff disinfect between patients follow your own protocols."
   - q: "What products do you use?"
-    a: "Our standard line is Armstrong's ProSeries Green, which is third-party certified to UL Environment (ECOLOGO) standards and fragrance-free — which matters for patients with allergies or sensitivities. Disinfection uses specialized products, applied after surfaces have been cleaned."
+    a: "We use Armstrong Manufacturing’s ProSeries Green line for routine cleaning. Bring your clinic’s approved product list and any fragrance restrictions to the walkthrough. We’ll agree on which surfaces our crew cleans and where your clinical team handles disinfection."
   - q: "Can you clean while the clinic is open?"
     a: "Clinic cleaning is normally done after hours. If something must be cleaned during the day, we plan it with you so it does not interrupt patients."
   - q: "Are your staff screened?"

@@ -37,6 +37,6 @@ We’ve also come across some really fancy office break rooms with table footbal
 
 ##### Your own team of professional office cleaners
 
-Need help getting all the cobwebs, crusts, and crumbs out of your break room? Evergreen Office Cleaning is an experienced team of expert office cleaners who know everything there is to know about the trade. Contact us today to learn more about how we can help make office cleaning easy and convenient, with minimal disruptions to your operations.
+[Request an office walkthrough](/request-a-quote/) and show us when the break room is busiest. We can schedule cleaning around meal breaks and shift changes.
 
 Kitchens and break rooms are part of Evergreen's [office cleaning](/office-cleaning/) service, with counters, sinks and floors done on the schedule agreed for your office.

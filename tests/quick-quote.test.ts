@@ -645,7 +645,7 @@ describe('the submit button', () => {
 /* ---------- 10. the service dropdown ----------------------------------- */
 
 describe('the service dropdown', () => {
-  it("offers the original site's eight, in its order, after an empty choice", () => {
+  it('offers specialist services alongside the main choices after an empty prompt', () => {
     const form = mount();
     const options = Array.from(
       form.querySelectorAll<HTMLOptionElement>('select[name="services"] option')
@@ -653,7 +653,9 @@ describe('the service dropdown', () => {
     expect(options[0].value).toBe('');
     const values = options.slice(1).map((o) => o.value);
     expect(values).toEqual([...SERVICE_OPTIONS]);
-    expect(values).toHaveLength(8);
+    expect(values).toEqual(expect.arrayContaining([
+      'Disinfection Cleaning', 'Emergency Cleaning', 'Pressure Washing', 'Graffiti Removal',
+    ]));
     expect(values[0]).toBe('Office Cleaning');
     expect(values.at(-1)).toBe('Other');
   });

@@ -75,6 +75,6 @@ You can do much of this yourself, but a professional crew brings the equipment (
 
 Touch points are a separate job from the air: see [disinfection cleaning](/disinfection-cleaning/) for how they are handled.
 
-[Contact us](/contact-us/) to talk about the air in your building.
+[Request a cleaning walkthrough](/request-a-quote/) and show us where dust collects between visits, from entrance mats to high ledges.
 
 Day to day, the dusting and vacuuming that keep the air clearer are part of Evergreen's [office cleaning](/office-cleaning/); high dusting and carpet extraction come under [building maintenance and floor care](/building-maintenance/).

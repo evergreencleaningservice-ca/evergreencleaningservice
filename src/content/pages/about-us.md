@@ -2,7 +2,7 @@
 title: "About Us"
 # The <title> only; the H1 stays "About Us" (13 Nov 2026, comparison with impact.ca).
 seoTitle: "About Us: Office Cleaners in Toronto Since 1989"
-updatedDate: 2026-11-13
+updatedDate: 2026-12-03
 description: "Evergreen Office Cleaning: commercial and office cleaning in Toronto and the GTA since 1989, from one Queen Street West office. Who we are and how we work."
 image: "/images/toronto-skyline-modern.jpg"
 imageAlt: "Toronto skyline at sunset"
@@ -19,7 +19,7 @@ Evergreen Office Cleaning is a commercial cleaning company based in Toronto. Sin
 - **Work:** commercial only. Offices, clinics, retail, managed buildings, institutional and industrial sites. No residential cleaning.
 - **Hours:** the office answers Monday to Friday, 7am to 6pm; cleaning is done after hours and at weekends.
 - **Coverage:** WSIB Ontario, liability insurance and bonding; cleaning staff are background-screened.
-- **Products:** Armstrong Manufacturing ProSeries Green, certified to UL Environment (ECOLOGO) standards.
+- **Products:** Armstrong Manufacturing’s ProSeries Green line.
 - **Service area:** Toronto, Mississauga, Brampton, Oakville, Vaughan, Markham, Richmond Hill, Pickering, Ajax and Oshawa.
 - **Response:** a reply to every quote request within 2 hours during office hours (Mon–Fri 7am–6pm), then a free walkthrough and a written proposal.
 
@@ -52,7 +52,7 @@ Yes. Our crews are covered by WSIB Ontario and by liability insurance, the compa
 
 ## What cleaning products does Evergreen use?
 
-We clean with an approved line of professional [green cleaning products](/green-clean-products/), chosen so they do not leave residue in the air your staff breathe.
+If your building has an approved product list, bring it to the walkthrough. Our [cleaning product checklist](/green-clean-products/) helps you review the label and any certification for each product.
 
 ## Which areas does Evergreen serve?
 
