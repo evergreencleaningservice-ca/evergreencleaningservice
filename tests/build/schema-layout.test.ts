@@ -303,9 +303,9 @@ describe('/about-us/ is dated and asks the questions it answers', () => {
   const html = () => read('about-us/index.html');
 
   it('shows "Last updated", and the sitemap gives the same date', () => {
-    expect(html()).toMatch(/Last updated <time datetime="2026-11-13"[^>]*>November 13, 2026<\/time>/);
+    expect(html()).toMatch(/Last updated <time datetime="2026-12-03"[^>]*>December 3, 2026<\/time>/);
     const lastmod = read('sitemap-pages-0.xml').match(/<loc>[^<]*\/about-us\/<\/loc><lastmod>([^<]+)<\/lastmod>/)?.[1];
-    expect(lastmod?.slice(0, 10)).toBe('2026-11-13');
+    expect(lastmod?.slice(0, 10)).toBe('2026-12-03');
   });
 
   it('prints no "Last updated" on a page that sets no date', () => {

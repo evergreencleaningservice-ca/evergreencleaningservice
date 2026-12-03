@@ -40,7 +40,7 @@ const dated: [string, string][] = [
   ['6-common-cleaning-products-that-you-should-never-mix-together', '2026-11-07'],
   ['commercial-cleaning-techniques-to-avoid', '2026-11-07'],
   ['day-night-which-is-the-best-routine-for-your-office', '2026-11-07'],
-  ['5-cleaning-products-you-should-have-in-your-office', '2026-11-06'],
+  ['5-cleaning-products-you-should-have-in-your-office', '2026-12-03'],
   ['5-easy-ways-to-keep-your-commercial-floor-clean', '2026-11-06'],
   ['a-cleaning-checklist-for-your-retail-store', '2026-11-06'],
   ['benefits-of-commercial-deep-cleaning-services', '2026-11-06'],
