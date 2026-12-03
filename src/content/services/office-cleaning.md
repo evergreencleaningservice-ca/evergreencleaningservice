@@ -62,7 +62,7 @@ faqs:
   - q: "How is the price worked out?"
     a: "After a free on-site walkthrough. The size and layout of the space, how often it is cleaned, the type of facility, floor types and any periodic work, the hours the work must happen in and building access all change the price, so we look before we quote."
   - q: "What cleaning products do you use?"
-    a: "We use Armstrong Manufacturing's ProSeries Green line, which is third-party certified to UL Environment (ECOLOGO) standards, fragrance-free and free of VOCs."
+    a: "We use Armstrong Manufacturing’s ProSeries Green line. If your office has a fragrance policy or a list of approved products, bring it to the walkthrough so we can check the proposed products against it."
   - q: "Which areas do you cover?"
     a: "Toronto (including North York, Scarborough, Etobicoke, East York and York), Mississauga, Brampton, Oakville, Vaughan, Markham, Richmond Hill, Pickering, Ajax and Oshawa."
 related:

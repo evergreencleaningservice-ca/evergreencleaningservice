@@ -152,11 +152,7 @@ export const organizationGraph = (
   '@context': 'https://schema.org',
   '@graph': [
     {
-      /* ProfessionalService, a LocalBusiness subtype. It was `CleaningService`
-         (inherited from the old Rank Math output), which is not a schema.org
-         type, so every property on this node went unvalidated (SEO audit,
-         30 Oct 2026). */
-      '@type': 'ProfessionalService',
+      '@type': 'LocalBusiness',
       '@id': ORG_ID,
       name: nap.name,
       alternateName: [...nap.alternateNames],

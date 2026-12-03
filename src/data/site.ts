@@ -217,13 +217,8 @@ export const nap = {
      (scripts/redirects.mjs), so the short address can go in emails and on
      invoices and still be repointed later. */
   reviewUrl: 'https://search.google.com/local/writereview?placeid=ChIJ-1EamtnN1IkRb1yrFD38h9g',
-  /**
-   * Other names the business is known by. The site, the schema and the
-   * Google listing say "Evergreen Office Cleaning"; the domain, the old logo,
-   * the social profiles and reviewers say "Evergreen Cleaning Service(s)".
-   * Naming both lets a search engine join them into one business.
-   */
-  alternateNames: ['Evergreen Cleaning Service', 'Evergreen Cleaning Services'],
+  // Only the documented former trading name belongs in business markup.
+  alternateNames: ['Evergreen Cleaning Service'],
   /* No priceRange: the client has not confirmed price guidance (decision
      D-D), and "$$" was a guess. */
 } as const;

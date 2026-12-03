@@ -83,7 +83,7 @@ Fall is also the time to get the entrance ready for winter again.
 
 ## Let a Crew Plan It
 
-None of this has to depend on someone remembering it, whether your office is cleaned [during the day or at night](/day-night-which-is-the-best-routine-for-your-office/). A cleaning company can build the seasonal work into your routine scope, with the floor and carpet work planned through the year. Evergreen Office Cleaning has cleaned offices in Toronto and the GTA since 1989. [Contact us](/contact-us/) for a quote.
+None of this has to depend on someone remembering it, whether your office is cleaned [during the day or at night](/day-night-which-is-the-best-routine-for-your-office/). A cleaning company can build the seasonal work into your routine scope, with the floor and carpet work planned through the year. Evergreen Office Cleaning has cleaned offices in Toronto and the GTA since 1989. [Request a quote for seasonal cleaning](/request-a-quote/) and note which tasks you want included in each season.
 
 The seasonal work sits on top of the [daily, weekly and monthly tasks](/office-cleaning-checklist/) in a routine scope; it does not replace them. [How often an office should be cleaned](/how-often-should-an-office-be-cleaned/) depends on how it is used.
 

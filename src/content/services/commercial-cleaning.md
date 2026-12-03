@@ -65,7 +65,7 @@ faqs:
   - q: "Who supplies washroom paper and soap?"
     a: "It is agreed in the proposal. We can supply and restock consumables, or restock from your own supply."
   - q: "What products do you use?"
-    a: "We use Armstrong Manufacturing's ProSeries Green line, which is third-party certified to UL Environment (ECOLOGO) standards, fragrance-free and free of VOCs."
+    a: "We use Armstrong Manufacturing’s ProSeries Green line. At the walkthrough, tell us about any restrictions on floor finishes, fragrances or product storage so we can review the options for each area."
   - q: "How do I get a price?"
     a: "Request a quote or call (416) 803-4880. We arrange a free on-site walkthrough and send a written proposal."
 related:
@@ -178,7 +178,7 @@ Our cleaning staff undergo background screening, and the business is bonded and 
 
 ## What products does Evergreen use?
 
-Evergreen Office Cleaning uses Armstrong Manufacturing's ProSeries Green line on its commercial contracts: products third-party certified to UL Environment (ECOLOGO) standards, fragrance-free and free of VOCs. Choosing products with indoor air in mind matters in a building people work in all day. More on our [green clean products](/green-clean-products/) page.
+Evergreen Office Cleaning uses Armstrong Manufacturing's ProSeries Green line. If your building requires a particular certification, check that the current listing covers the exact product proposed for the task. Our [cleaning product checklist](/green-clean-products/) shows what to record for each area.
 
 ## Where does Evergreen clean commercial property?
 

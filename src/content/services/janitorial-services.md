@@ -137,4 +137,4 @@ Evergreen Office Cleaning works from one office, at 243 Queen St W in Toronto, a
 
 ## Which cleaning products does Evergreen use?
 
-Evergreen Office Cleaning uses Armstrong Manufacturing's ProSeries Green line: products third-party certified to UL Environment (ECOLOGO) standards, fragrance-free and free of VOCs, chosen so they do not leave residue in the air your staff breathe. More on our [green cleaning products](/green-clean-products/) page.
+Evergreen Office Cleaning uses Armstrong Manufacturing's ProSeries Green line. Bring your approved product list and any fragrance restrictions to the walkthrough. Use our [cleaning product checklist](/green-clean-products/) to record which product goes on each surface and who approves substitutions.

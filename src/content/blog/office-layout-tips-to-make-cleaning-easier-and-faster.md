@@ -65,6 +65,6 @@ Changing the office layout might make the office a lot easier to keep clean and 
 
 The kitchen is the room that gets dirty fastest whatever the layout; see our guide to [break room cleaning](/ask-the-office-cleaners-cleaning-break-rooms/).
 
-_**If you’re looking for a reliable commercial cleaning service in the GTA, [get in touch](/contact-us/) with [Evergreen Office Cleaning](/about-us/) today!**_
+Before you move the furniture, [book a free walkthrough](/request-a-quote/) with [Evergreen Office Cleaning](/about-us/) to check where a cleaning cart or vacuum will need room to pass.
 
 Hard floors are the easiest to keep clean, and Evergreen's [floor stripping and waxing](/floor-stripping-waxing/) keeps their finish protected between routine [office cleaning](/office-cleaning/) visits.

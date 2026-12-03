@@ -509,9 +509,10 @@ describe('the audit fixes of 30 Oct 2026', () => {
       .map((m) => JSON.parse(m[1]))
       .flatMap((d) => d['@graph'] ?? [d]);
 
-  it('types the business as a real schema.org LocalBusiness subtype, with no guessed price range', () => {
+  it('types the business as a LocalBusiness, with no guessed price range', () => {
     const org = graphOf(read('index.html')).find((n) => String(n['@id']).endsWith('/#organization'));
-    expect(org['@type']).toBe('ProfessionalService');
+    expect(org['@type']).toBe('LocalBusiness');
+    expect(org.alternateName).toEqual(['Evergreen Cleaning Service']);
     expect(org).not.toHaveProperty('priceRange');
   });
 

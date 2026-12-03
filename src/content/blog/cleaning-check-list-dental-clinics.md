@@ -68,8 +68,6 @@ All of your hardwood, ceramic or tile floors need to be swept, mopped, and also 
 
 Hopefully, this cleaning checklist will help you keep your dental clinic neat and clean for your patients and staff.
 
-_**If you are searching for a [dental clinic cleaning service in Toronto](/medical-dental-clinics/) in the GTA to handle these tasks for you don’t hesitate to [contact us](/contact-us/) at Evergreen Office Cleaning.**_ 
-
-_**We would love to help!**_
+For [dental clinic cleaning in Toronto and the GTA](/medical-dental-clinics/), [request a walkthrough of your clinic](/request-a-quote/). We’ll record which rooms the cleaning crew can enter and which tasks stay with your clinical team.
 
 Between patients, disinfecting the operatory stays with your team; after hours, Evergreen's [disinfection cleaning](/disinfection-cleaning/) covers the reception, washrooms and other shared touch points.

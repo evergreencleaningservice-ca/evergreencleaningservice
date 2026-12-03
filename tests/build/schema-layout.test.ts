@@ -82,7 +82,7 @@ const servedAt = (file: string) =>
 /* --- schema --------------------------------------------------------------- */
 
 describe('organisation node size (SEO check, 20 Nov 2026)', () => {
-  const orgOn = (page: string) => nodesOf(read(page)).find((n) => n['@type'] === 'ProfessionalService')!;
+  const orgOn = (page: string) => nodesOf(read(page)).find((n) => n['@type'] === 'LocalBusiness')!;
 
   it('is published in full on the home, About and Contact pages', () => {
     for (const page of ['index.html', 'about-us/index.html', 'contact-us/index.html']) {
@@ -117,7 +117,7 @@ describe('areaServed', () => {
   /* East York and York are a Place inside Toronto, the rest City (13 Nov
      2026, SEO audit 11 Nov, local L2). */
   it('names every place in src/data/coverage.ts on the organisation, typed City or Place in Toronto', () => {
-    const org = nodesOf(read('index.html')).find((n) => n['@type'] === 'ProfessionalService')!;
+    const org = nodesOf(read('index.html')).find((n) => n['@type'] === 'LocalBusiness')!;
     expect(placeNames(org.areaServed)).toEqual(places);
     for (const area of org.areaServed) {
       if (PLACES_WITHIN_TORONTO.includes(area.name)) {
@@ -129,7 +129,7 @@ describe('areaServed', () => {
   });
 
   it('now includes North York, Scarborough, East York and York', () => {
-    const org = nodesOf(read('index.html')).find((n) => n['@type'] === 'ProfessionalService')!;
+    const org = nodesOf(read('index.html')).find((n) => n['@type'] === 'LocalBusiness')!;
     for (const name of ['North York', 'Scarborough', 'East York', 'York']) {
       expect(placeNames(org.areaServed)).toContain(name);
     }
@@ -138,13 +138,13 @@ describe('areaServed', () => {
   it('is the same list on the organisation on every page and on every service page Service', () => {
     /* The whole nodes, types included, so a Service cannot drift back to
        typing East York as a City while the names still match. */
-    const orgAreas = nodesOf(read('index.html')).find((n) => n['@type'] === 'ProfessionalService')!.areaServed;
+    const orgAreas = nodesOf(read('index.html')).find((n) => n['@type'] === 'LocalBusiness')!.areaServed;
     let services = 0;
     for (const page of pages) {
       for (const node of nodesOf(read(page))) {
         /* The short organisation node (every page but the business's own)
            carries no areaServed; where one is present it is the whole list. */
-        if (node['@type'] === 'ProfessionalService' && 'areaServed' in node) expect(node.areaServed, page).toEqual(orgAreas);
+        if (node['@type'] === 'LocalBusiness' && 'areaServed' in node) expect(node.areaServed, page).toEqual(orgAreas);
         if (node['@type'] === 'Service' && /#service$/.test(node['@id'] ?? '') && offerHub(new URL(node['@id'], site.url).pathname) === '/services/') {
           services++;
           expect(node.areaServed, page).toEqual(orgAreas);
@@ -303,9 +303,9 @@ describe('/about-us/ is dated and asks the questions it answers', () => {
   const html = () => read('about-us/index.html');
 
   it('shows "Last updated", and the sitemap gives the same date', () => {
-    expect(html()).toMatch(/Last updated <time datetime="2026-11-13"[^>]*>November 13, 2026<\/time>/);
+    expect(html()).toMatch(/Last updated <time datetime="2026-12-03"[^>]*>December 3, 2026<\/time>/);
     const lastmod = read('sitemap-pages-0.xml').match(/<loc>[^<]*\/about-us\/<\/loc><lastmod>([^<]+)<\/lastmod>/)?.[1];
-    expect(lastmod?.slice(0, 10)).toBe('2026-11-13');
+    expect(lastmod?.slice(0, 10)).toBe('2026-12-03');
   });
 
   it('prints no "Last updated" on a page that sets no date', () => {
