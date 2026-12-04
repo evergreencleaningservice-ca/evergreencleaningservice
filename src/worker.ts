@@ -2,7 +2,7 @@ import { neon } from '@neondatabase/serverless';
 import { captcha } from './data/site';
 import { isHoneypotHit, leadProblems, normalizeLead, str } from './lib/lead-fields';
 import { normalizeSubmission, submissionProblems } from './lib/submission-fields';
-import { notificationPayload, notifyRecipientFor } from './lib/notification';
+import { notificationPayload, notifyCcFor, notifyRecipientFor } from './lib/notification';
 import { allowedCaptchaHostnames, isProductionHost, isPublishedTestSecret } from './lib/captcha-hosts';
 import { databaseSecretFor, databaseUrlFor } from './lib/database-url';
 import { parsePosts, syncPosts, type Sql } from './lib/posts-sync';
@@ -60,6 +60,12 @@ export interface Env extends AdminEnv {
    *   wrangler secret put STAGING_LEAD_NOTIFY_TO
    */
   STAGING_LEAD_NOTIFY_TO?: string;
+  /**
+   * Optional. Copied (CC) on every production lead email; see `notifyCcFor`
+   * in `lib/notification.ts`.
+   *   wrangler secret put LEAD_NOTIFY_CC
+   */
+  LEAD_NOTIFY_CC?: string;
   LEAD_NOTIFY_FROM?: string;
   /**
    * The captcha secret, paired with whatever `captcha.provider` renders:
@@ -148,7 +154,7 @@ async function notify(env: Env, lead: Record<string, string>, host: string) {
      required an email on every lead. The short quote form takes a phone
      number instead, so an empty `reply_to` would now be sent — and a lead
      whose notification Resend refuses is a lead nobody is told about. */
-  const payload = notificationPayload(lead, env.LEAD_NOTIFY_FROM!, to);
+  const payload = notificationPayload(lead, env.LEAD_NOTIFY_FROM!, to, new Date(), notifyCcFor(host, env));
 
   try {
     const res = await fetch('https://api.resend.com/emails', {

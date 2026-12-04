@@ -48,10 +48,21 @@ import { images } from '../data/site';
 export interface NotifyEnv {
   LEAD_NOTIFY_TO?: string;
   STAGING_LEAD_NOTIFY_TO?: string;
+  LEAD_NOTIFY_CC?: string;
 }
 
 export const notifyRecipientFor = (host: string, env: NotifyEnv): string | undefined =>
   isProductionHost(host) ? env.LEAD_NOTIFY_TO : env.STAGING_LEAD_NOTIFY_TO || env.LEAD_NOTIFY_TO;
+
+/**
+ * Who is copied (CC) on a lead's notification: LEAD_NOTIFY_CC, comma-separated
+ * like the To list, on www. and the apex only. Staging is for trying the
+ * forms out, so its test leads copy nobody.
+ *
+ *   wrangler secret put LEAD_NOTIFY_CC
+ */
+export const notifyCcFor = (host: string, env: NotifyEnv): string | undefined =>
+  isProductionHost(host) ? env.LEAD_NOTIFY_CC : undefined;
 
 /**
  * A recipient setting as the list Resend wants: split on commas, trimmed,
@@ -69,6 +80,8 @@ export const recipientList = (to: string): string[] =>
 export interface ResendPayload {
   from: string;
   to: string[];
+  /** Present only when LEAD_NOTIFY_CC names someone not already in `to`. */
+  cc?: string[];
   subject: string;
   /** The plain-text copy, for clients that do not render HTML. */
   text: string;
@@ -261,7 +274,8 @@ export function notificationPayload(
   lead: Record<string, string>,
   from: string,
   to: string,
-  sentAt: Date = new Date()
+  sentAt: Date = new Date(),
+  cc?: string
 ): ResendPayload {
   const payload: ResendPayload = {
     from,
@@ -270,6 +284,11 @@ export function notificationPayload(
     text: notificationText(lead, sentAt),
     html: notificationHtml(lead, sentAt),
   };
+
+  // Copies: well-formed addresses only, and nobody who is already in `to`.
+  const toLower = new Set(payload.to.map((a) => a.toLowerCase()));
+  const copies = recipientList(cc ?? '').filter((a) => looksLikeEmail(a) && !toLower.has(a.toLowerCase()));
+  if (copies.length) payload.cc = copies;
 
   const email = (lead.work_email ?? '').trim();
   if (email && looksLikeEmail(email)) payload.reply_to = email;

@@ -29,6 +29,7 @@ import {
   formatSentAt,
   notificationHtml,
   notificationPayload,
+  notifyCcFor,
   notificationText,
   notifyRecipientFor,
   recipientList,
@@ -512,6 +513,62 @@ describe('the Worker sends each host to its own recipient', () => {
     expect(res.status).toBe(200);
     expect(sent).toHaveLength(0);
     expect(warn.mock.calls.flat().join(' ')).toContain('LEAD_NOTIFY_TO');
+  });
+});
+
+/* --- who is copied ------------------------------------------------------- */
+
+const COPY = 'samay@placeholder.example';
+
+describe('notifyCcFor and the cc list', () => {
+  it.each(PRODUCTION_HOSTS)('%s copies LEAD_NOTIFY_CC', (host) => {
+    expect(notifyCcFor(host, { LEAD_NOTIFY_CC: COPY })).toBe(COPY);
+  });
+
+  it('staging copies nobody', () => {
+    expect(notifyCcFor(PREVIEW_HOST, { LEAD_NOTIFY_CC: COPY })).toBeUndefined();
+  });
+
+  it('adds cc only when someone is to be copied', () => {
+    expect('cc' in notificationPayload(lead({ phone: '416 555 0142' }), FROM, TO)).toBe(false);
+    expect('cc' in notificationPayload(lead({ phone: '416 555 0142' }), FROM, TO, new Date(), '  ')).toBe(false);
+    expect(notificationPayload(lead({ phone: '416 555 0142' }), FROM, TO, new Date(), ` ${COPY} , b@x.example`).cc).toEqual([
+      COPY,
+      'b@x.example',
+    ]);
+  });
+
+  it('drops malformed addresses and anyone already in To', () => {
+    const p = notificationPayload(lead({ phone: '416 555 0142' }), FROM, TO, new Date(), `not-an-address, ${TO.toUpperCase()}, ${COPY}`);
+    expect(p.to).toEqual([TO]);
+    expect(p.cc).toEqual([COPY]);
+  });
+});
+
+describe('the Worker copies LEAD_NOTIFY_CC on production leads only', () => {
+  const PROD = 'www.evergreencleaningservice.ca';
+  const send = (origin: string) =>
+    worker.fetch(
+      new Request(`${origin}/api/submit-lead`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', 'user-agent': 'vitest' },
+        body: JSON.stringify({ ...QUICK, page_url: `${origin}/request-a-quote/` }),
+      }),
+      { ...ENV, LEAD_NOTIFY_CC: COPY } as never
+    );
+
+  it('a www. lead is sent to LEAD_NOTIFY_TO with LEAD_NOTIFY_CC copied', async () => {
+    const sent = stubNetwork(ok, PROD);
+    expect((await send(`https://${PROD}`)).status).toBe(200);
+    expect(sent).toHaveLength(1);
+    expect(sent[0].body.to).toEqual([TO]);
+    expect(sent[0].body.cc).toEqual([COPY]);
+  });
+
+  it('a staging lead copies nobody', async () => {
+    const sent = stubNetwork(ok);
+    expect((await send(PREVIEW)).status).toBe(200);
+    expect(sent[0].body.cc).toBeUndefined();
   });
 });
 
