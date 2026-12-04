@@ -10,7 +10,7 @@
  *   Email *               the one required way to reply
  *   Phone                 optional
  *   City *                with the service-area places suggested
- *   Service needed        one dropdown, optional
+ *   Service needed *      one dropdown, required since 4 Dec 2026 (client)
  *   Additional comments   optional
  *
  * From 22 Oct to 27 Nov 2026 it copied the original site's WPForms form 1381
@@ -203,14 +203,17 @@ const f = (name: string) => `${id}-${name}`;
   </div>
 
   {/* One dropdown, not eight checkboxes (27 Nov 2026, client): shorter on a
-      phone, and the walkthrough settles the full scope anyway. Optional, as
-      the checklist was. */}
+      phone, and the walkthrough settles the full scope anyway. Required
+      since 4 Dec 2026 (client): every enquiry should say what it is for.
+      "Choose one" has an empty value, so it does not count as a choice;
+      "Other" does, with the detail in Additional comments. */}
   <div class="qq-field">
-    <label class="qq-label" for={f('services')}>Service needed</label>
-    <select id={f('services')} name="services">
+    <label class="qq-label" for={f('services')}>Service needed <span class="qq-req">*</span></label>
+    <select id={f('services')} name="services" required aria-describedby={f('services-error')}>
       <option value="">Choose one</option>
       {SERVICE_OPTIONS.map((service) => <option value={service}>{SERVICE_LABELS[service]}</option>)}
     </select>
+    <p class="qq-error" id={f('services-error')} data-qq-error="services"></p>
   </div>
   </div>
 

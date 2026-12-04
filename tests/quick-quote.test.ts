@@ -74,8 +74,8 @@ beforeEach(() => {
 
 describe('the required fields', () => {
   /**
-   * Since 27 Nov 2026 (client): name, business, email and city are required;
-   * phone, the service dropdown and the comments are not.
+   * Since 4 Dec 2026 (client): name, business, email, city and the service
+   * are required; phone and the comments are not.
    */
   it('accepts a complete submission', async () => {
     const fetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValue(ok());
@@ -89,14 +89,14 @@ describe('the required fields', () => {
       business_name: 'Placeholder Holdings',
       phone: '416 555 0142',
       email: 'dana@placeholder-holdings.example',
-      services: '',
+      services: 'Janitorial Services',
       message: '',
     });
     expect(leadEvents()).toHaveLength(1);
     expect(confirmation()).not.toBeNull();
   });
 
-  it.each(['name', 'business-name', 'email', 'city'])(
+  it.each(['name', 'business-name', 'email', 'city', 'services'])(
     'marks %s required in the markup',
     (name) => {
       const form = mount();
@@ -106,15 +106,26 @@ describe('the required fields', () => {
     }
   );
 
-  it('asks for four required fields', () => {
+  it('asks for five required fields', () => {
     const form = mount();
     const required = Array.from(form.elements).filter(
       (el) => (el as HTMLInputElement).required
     ).length;
-    expect(required).toBe(4);
+    expect(required).toBe(5);
   });
 
-  it.each(['phone', 'services', 'message'])('leaves %s optional', (name) => {
+  it('refuses a submission with no service chosen, and says so on the dropdown', async () => {
+    const fetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValue(ok());
+    const form = ready({ ...VALID_LEAD, services: '' });
+
+    await submit(form);
+
+    expect(fetchSpy).not.toHaveBeenCalled();
+    expect(errorFor('services')).toBe('Please choose the service you need.');
+    expect(leadEvents()).toHaveLength(0);
+  });
+
+  it.each(['phone', 'message'])('leaves %s optional', (name) => {
     const form = mount();
     const el = form.elements.namedItem(name) as HTMLInputElement;
     expect(el, `no field named ${name}`).toBeTruthy();
@@ -660,10 +671,16 @@ describe('the service dropdown', () => {
     expect(values.at(-1)).toBe('Other');
   });
 
-  it('can be left empty', async () => {
+  it('cannot be left on "Choose one" (required since 4 Dec 2026)', async () => {
     const fetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValue(ok());
-    await submit(ready(VALID_LEAD));
+    await submit(ready({ ...VALID_LEAD, services: '' }));
+    expect(fetchSpy).not.toHaveBeenCalled();
+  });
+
+  it('"Other" counts as a choice', async () => {
+    const fetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValue(ok());
+    await submit(ready({ ...VALID_LEAD, services: 'Other' }));
     expect(fetchSpy).toHaveBeenCalledTimes(1);
-    expect(sentBody(fetchSpy).services).toBe('');
+    expect(sentBody(fetchSpy).services).toBe('Other');
   });
 });

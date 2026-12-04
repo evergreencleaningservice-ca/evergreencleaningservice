@@ -54,10 +54,15 @@
       .filter(Boolean)
       .join(', ');
 
-  const services = (form: HTMLFormElement) =>
-    [...form.querySelectorAll<HTMLInputElement>('input[name="services"]:checked')]
+  /* A dropdown since 4 Dec 2026 (the contact form's "Service needed"); ticked
+     boxes are still read, joined with ", ", for any form that has them. */
+  const services = (form: HTMLFormElement) => {
+    const picked = form.querySelector<HTMLSelectElement>('select[name="services"]');
+    if (picked) return picked.value;
+    return [...form.querySelectorAll<HTMLInputElement>('input[name="services"]:checked')]
       .map((el) => el.value)
       .join(', ');
+  };
 
   const confirm = (form: HTMLFormElement) => {
     const box = document.createElement('div');
