@@ -130,6 +130,14 @@ describe.each([
     expect(linksIn(section(title))).toContain(`${site.url}${offerPath(slug)}`);
   });
 
+  /* 5 Dec 2026 (SEO run 0015): "## Who we clean for" linked its hub
+     (/industries/) and "## Service areas" linked /locations/, but
+     "## Services" did not link /services/, the page that lists every
+     service. Each section names its hub, so an assistant can find it. */
+  it(`links the /${collection}/ hub under "## ${title}"`, () => {
+    expect(linksIn(section(title))).toContain(`${site.url}/${collection}/`);
+  });
+
   it(`links no ${collection} page that does not exist`, () => {
     expect(pageLinks().sort()).toEqual(slugs.map((s) => `${site.url}${offerPath(s)}`));
   });
