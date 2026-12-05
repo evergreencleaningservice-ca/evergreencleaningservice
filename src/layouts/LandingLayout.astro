@@ -19,6 +19,7 @@
 import { images, nap, site } from '../data/site';
 import { organizationRefGraph } from '../lib/schema';
 import GoogleTagManager from '../components/GoogleTagManager.astro';
+import GoogleAdsTag from '../components/GoogleAdsTag.astro';
 import Attribution from '../components/Attribution.astro';
 import PhoneTracking from '../components/PhoneTracking.astro';
 import '../styles/global.css';
@@ -55,6 +56,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url).href;
     {/* As high in the head as possible, per Google's install instructions —
         only the two metas the browser needs before anything else precede it. */}
     <GoogleTagManager />
+    <GoogleAdsTag />
     <title>{title}</title>
     <meta name="description" content={description} />
     {/* A bare /favicon.ico request is made by every browser whether or not

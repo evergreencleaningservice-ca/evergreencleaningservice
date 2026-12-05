@@ -1,0 +1,45 @@
+---
+/**
+ * The Google Ads tag (gtag.js) for AW-18472921801, in the head of every
+ * public page, as the client asked on 5 Dec 2026.
+ *
+ * TWO CORRECTIONS TO THE SNIPPET AS SUPPLIED. It loaded
+ * `googletagmanager.com/gtm.js?id=AW-…`, but gtm.js only serves GTM-
+ * container ids, so that request loads nothing for an AW- id; the Google Ads
+ * tag is `gtag/js`. It also had no `gtag('config', …)` line, without which
+ * the tag sends nothing to the account. Both are as Google's own install
+ * snippet has them.
+ *
+ * ALONGSIDE THE GTM CONTAINER, NOT INSTEAD OF IT. GTM-5W69BTJQ still loads as
+ * before (see GoogleTagManager.astro). This is a different Ads account from
+ * the AW-16819334998 the old container carried, so nothing is counted twice
+ * by having both. Both write to the one `dataLayer`, which is how Google
+ * documents gtag and GTM coexisting.
+ *
+ * NOT DEFERRED. Unlike the container, this loads at parse time (`async`, so
+ * it never blocks rendering), because the client wants it in the head of
+ * every page as written and Google's tag checks look for it there.
+ *
+ * The script element is unconditional so the tag is detected on every page;
+ * the `config` call, which is what sends anything, runs only on
+ * `site.analyticsHosts`, the same guard the container uses, so a dev server
+ * or a *.workers.dev preview reports nothing to the account.
+ */
+import { site } from '../data/site';
+
+const id = site.googleAdsId;
+const init =
+  `window.dataLayer = window.dataLayer || [];\n` +
+  `function gtag(){dataLayer.push(arguments);}\n` +
+  `gtag('js', new Date());\n` +
+  `if (${JSON.stringify(site.analyticsHosts)}.indexOf(location.hostname) !== -1) gtag('config', ${JSON.stringify(id)});`;
+---
+
+{
+  id && (
+    <Fragment>
+      <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${id}`}></script>
+      <script is:inline set:html={init} />
+    </Fragment>
+  )
+}
