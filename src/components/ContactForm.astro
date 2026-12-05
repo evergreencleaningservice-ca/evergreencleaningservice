@@ -16,6 +16,7 @@
  *                        Canada out of 195 options was friction buying nothing)
  *   Phone *              before Email, not after it
  *   Email *
+ *   Service needed *     added 4 Dec 2026 (client): every form asks it, required
  *   Comment or Message *
  *   honeypot, then a "Submit" button
  *
@@ -41,6 +42,7 @@
  */
 import { site } from '../data/site';
 import { REPLY_PROMISE } from '../data/landing';
+import { SERVICE_OPTIONS, SERVICE_LABELS } from '../data/services';
 import SpamGuard from './SpamGuard.astro';
 import FormRuntime from './FormRuntime.astro';
 
@@ -151,6 +153,19 @@ const f = (name: string) => `${id}-${name}`;
       spellcheck="false"
       required
     />
+  </div>
+
+  {/* The same service list as the quote form (4 Dec 2026, client: the
+      service is required on every form). "Choose one" is empty, so it does
+      not count as a choice. */}
+  <div class="wpf-field">
+    <label class="wpf-label" for={f('services')}>
+      Service needed <span class="wpf-req" aria-hidden="true">*</span>
+    </label>
+    <select id={f('services')} name="services" required>
+      <option value="">Choose one</option>
+      {SERVICE_OPTIONS.map((service) => <option value={service}>{SERVICE_LABELS[service]}</option>)}
+    </select>
   </div>
 
   <div class="wpf-field">
@@ -279,6 +294,13 @@ const f = (name: string) => `${id}-${name}`;
     font-family: inherit;
     font-size: 15px;
     color: #000;
+  }
+
+  /* A select draws its text inside the padding box: 10px top and bottom in
+     a 38px box cut "Choose one" off at the baseline (4 Dec 2026). */
+  .wpf select {
+    padding-top: 0;
+    padding-bottom: 0;
   }
 
   .wpf textarea {

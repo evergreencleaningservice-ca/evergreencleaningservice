@@ -59,7 +59,8 @@ export const FIELDS: FieldSpec[] = [
   },
   { name: 'phone', tag: 'input', type: 'tel', required: false, autocomplete: 'tel', inputmode: 'tel', errorKey: 'phone' },
   { name: 'city', tag: 'input', type: 'text', required: true, autocomplete: 'address-level2', errorKey: 'city' },
-  { name: 'services', tag: 'select', required: false },
+  /* Required since 4 Dec 2026 (client). */
+  { name: 'services', tag: 'select', required: true, errorKey: 'services' },
   { name: 'message', tag: 'textarea', required: false },
 ];
 
@@ -99,10 +100,11 @@ export function quickQuoteMarkup({
   const input = (spec: FieldSpec) =>
     spec.tag === 'select'
       ? `<label for="${id}-${spec.name}">${spec.name}</label>
-         <select id="${id}-${spec.name}" name="${spec.name}">
+         <select id="${id}-${spec.name}" name="${spec.name}" ${spec.required ? 'required' : ''} aria-describedby="${id}-${spec.name}-error">
            <option value="">Choose one</option>
            ${SERVICE_OPTIONS.map((s) => `<option value="${s}">${s}</option>`).join('')}
-         </select>`
+         </select>
+         <p class="qq-error" id="${id}-${spec.name}-error" data-qq-error="${spec.name}"></p>`
       : spec.tag === 'textarea'
       ? `<label for="${id}-${spec.name}">${spec.name}</label>
          <textarea id="${id}-${spec.name}" name="${spec.name}" rows="5"></textarea>`
@@ -153,9 +155,9 @@ export function fill(
 }
 
 /**
- * A complete submission: every required box filled. Phone, the service and
- * the comments are optional and are set with `fill` or `choose` where a test
- * needs them.
+ * A complete submission: every required field filled, the service included
+ * (required since 4 Dec 2026). Phone and the comments are optional and are
+ * set with `fill` where a test needs them.
  */
 export const VALID_LEAD = {
   name: 'Dana Okonkwo',
@@ -163,6 +165,7 @@ export const VALID_LEAD = {
   email: 'dana@placeholder-holdings.example',
   phone: '416 555 0142',
   city: 'North York',
+  services: 'Janitorial Services',
 };
 
 /** Pick a service in the dropdown by its value. */

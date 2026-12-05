@@ -73,6 +73,8 @@ function messageFor(name: string, el: HTMLInputElement | HTMLSelectElement): str
         return 'Please add the name of the business.';
       case 'city':
         return 'Please add the city.';
+      case 'services':
+        return 'Please choose the service you need.';
       case 'g-recaptcha-hidden':
         /* The reCAPTCHA checkbox's token field, empty until it is ticked.
            Without this case the visitor read "This one is needed." about a
@@ -178,7 +180,7 @@ export function composeAddress(form: HTMLFormElement): string {
   return fieldValue(form, 'city');
 }
 
-/** The service chosen in the dropdown, or '' when none was (it is optional). */
+/** The service chosen in the dropdown (required in the form since 4 Dec 2026). */
 export const checkedServices = (form: HTMLFormElement): string => fieldValue(form, 'services');
 
 export interface QuickQuoteOptions {
