@@ -130,6 +130,14 @@ describe.each([
     expect(linksIn(section(title))).toContain(`${site.url}${offerPath(slug)}`);
   });
 
+  /* 5 Dec 2026 (SEO run 0015): "## Who we clean for" linked its hub
+     (/industries/) and "## Service areas" linked /locations/, but
+     "## Services" did not link /services/, the page that lists every
+     service. Each section names its hub, so an assistant can find it. */
+  it(`links the /${collection}/ hub under "## ${title}"`, () => {
+    expect(linksIn(section(title))).toContain(`${site.url}/${collection}/`);
+  });
+
   it(`links no ${collection} page that does not exist`, () => {
     expect(pageLinks().sort()).toEqual(slugs.map((s) => `${site.url}${offerPath(s)}`));
   });
@@ -150,5 +158,45 @@ describe('llms.txt states the reply promise with its hours', () => {
     expect(hours).toHaveLength(1);
     expect(hours[0].days).toEqual(['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday']);
     expect([hours[0].opens, hours[0].closes]).toEqual(['07:00', '18:00']);
+  });
+});
+
+/* 28 Nov 2026, SEO/PPC audit: the quote form was shortened on 27 Nov (no
+   street address, optional phone), but llms.txt still told assistants the
+   form needs a street address, postal code and phone number. The line is
+   checked against the form's own `required` boxes so the two move together. */
+describe('llms.txt describes the quote form as it is', () => {
+  const form = fs.readFileSync(path.join(repo, 'src', 'components', 'QuickQuoteForm.astro'), 'utf8');
+  const markup = form.slice(form.indexOf('---', 3) + 3);
+  const fields = [...markup.matchAll(/<(?:input|select|textarea)\b([^>]*)>/g)]
+    .map((m) => ({ name: m[1].match(/name="([^"]+)"/)?.[1] ?? '', required: /\brequired\b/.test(m[1]) }))
+    .filter((f) => f.name && f.name !== 'company-website'); // the honeypot
+  const line = llms.split('\n').find((l) => l.startsWith('- Quote requests:')) ?? '';
+  const [needs, optional = ''] = line.split(' are optional')[0].split(';');
+
+  /** How llms.txt words each box of the form. */
+  const words: Record<string, string> = {
+    name: 'a name',
+    'business-name': 'the business name',
+    email: 'an email',
+    phone: 'a phone number',
+    city: 'the city',
+    services: 'the service wanted',
+    message: 'comments',
+  };
+
+  it('finds the form boxes it is checking', () => {
+    expect(fields.map((f) => f.name).sort()).toEqual(Object.keys(words).sort());
+  });
+
+  it.each(Object.keys(words).map((n) => [n]))('puts the "%s" box on the right side', (name) => {
+    const field = fields.find((f) => f.name === name);
+    expect(field).toBeDefined();
+    expect(field!.required ? needs : optional).toContain(words[name]);
+    expect(field!.required ? optional : needs).not.toContain(words[name]);
+  });
+
+  it('asks for no box the form no longer has', () => {
+    expect(needs).not.toMatch(/street address|postal code|province/);
   });
 });
