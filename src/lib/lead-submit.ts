@@ -187,7 +187,7 @@ export function pushLeadEvent(
 /**
  * Where every lead form goes once its lead is stored (5 Dec 2026, at the
  * client's request). The Google Ads conversion for AW-18472921801 fires on
- * that page, and only on a genuine arrival: see src/lib/ads-conversion.ts.
+ * that page, from the client's event snippet: see src/pages/thank-you.astro.
  */
 export const THANK_YOU_PATH = '/thank-you/';
 

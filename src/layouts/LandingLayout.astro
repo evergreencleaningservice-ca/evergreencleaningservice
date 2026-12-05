@@ -57,6 +57,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url).href;
         only the two metas the browser needs before anything else precede it. */}
     <GoogleTagManager />
     <GoogleAdsTag />
+    {/* Page-specific head tags, after the Ads tag that defines gtag: the
+        thank-you page's conversion event snippet. */}
+    <slot name="head" />
     <title>{title}</title>
     <meta name="description" content={description} />
     {/* A bare /favicon.ico request is made by every browser whether or not
