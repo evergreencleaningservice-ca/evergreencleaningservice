@@ -6,9 +6,9 @@
  * for a distinct confirmation URL, and because a landing page that has done
  * its job should stop selling.
  *
- * It is NOT a measurement point. It pushes nothing into the dataLayer and no
- * destination conversion may be configured on it; the single conversion event
- * fires on the form, before the redirect. See the script below.
+ * Every lead form on the site comes here after a stored lead (5 Dec 2026),
+ * and the page sends the Google Ads conversion for AW-18472921801 once per
+ * genuine arrival. See the script below.
  *
  * noindex: a thank-you page has nothing to offer a search result, and an
  * indexed one gets landed on directly by people who never submitted
@@ -74,36 +74,26 @@ import { pageTitle } from '../lib/title';
     </div>
   </section>
   <script>
-    /* NOT A CONVERSION POINT. Deliberately.
+    /* ONE CONVERSION, FOR ONE ACCOUNT (5 Dec 2026).
      *
-     * This page used to push `lead_form_confirmed` on every load, and its own
-     * comment invited a destination-based conversion on the URL as well.
-     * Three ways that over-reports: a container triggering on both events
-     * counts every PPC lead twice; a reload, a back-button return or a
-     * bookmark each counted again; and anyone who simply opened the URL —
-     * a person, a crawler — reported a conversion for a form they never
-     * filled in.
+     * Every lead form now comes here once its lead is stored. This page sends
+     * the Google Ads conversion "Submit lead form (LP)" for AW-18472921801,
+     * and only on a genuine arrival: the one-time marker the form wrote is
+     * consumed here, so a reload, a back-button return, a bookmark or a
+     * direct visit sends nothing. See src/lib/ads-conversion.ts.
      *
-     * The site now has exactly one conversion event, `lead_form_submission`,
-     * pushed once by `lead-submit.ts` after /api/submit-lead answers 2xx, and
-     * the landing pages wait for GTM to deliver it before navigating here.
-     * So by the time this page loads the conversion is already recorded, and
-     * there is nothing left for it to announce.
-     *
-     * WHOEVER CONFIGURES THE CONTAINER: do not create a destination
-     * conversion, a page-view trigger or a GA4 key event on /thank-you/.
-     * docs/gtm-handoff.md is the specification.
-     *
-     * All this does is consume the one-time success marker, so the page can
-     * tell a genuine arrival from a reload or a direct visit. It pushes
-     * nothing. */
+     * It still pushes nothing into the GTM dataLayer of its own. The
+     * container's lead conversion stays on `lead_form_submission`, pushed by
+     * the form before it navigates; WHOEVER CONFIGURES THE CONTAINER: do not
+     * add a page-view or destination conversion on /thank-you/ as well. */
     import { applyThankYouConfirmation } from '../lib/confirmation';
+    import { sendAdsLeadConversion } from '../lib/ads-conversion';
 
     try {
-      applyThankYouConfirmation();
+      sendAdsLeadConversion(applyThankYouConfirmation());
     } catch {
       /* private browsing, or blocked site data. The confirmation copy is the
-         same either way; only the body attribute is lost. */
+         same either way. */
     }
   </script>
 </LandingLayout>

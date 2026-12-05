@@ -184,6 +184,18 @@ export function pushLeadEvent(
   setTimeout(release, timeoutMs);
 }
 
+/**
+ * Where every lead form goes once its lead is stored (5 Dec 2026, at the
+ * client's request). The Google Ads conversion for AW-18472921801 fires on
+ * that page, and only on a genuine arrival: see src/lib/ads-conversion.ts.
+ */
+export const THANK_YOU_PATH = '/thank-you/';
+
+/** Leave for the thank-you page. Used as `onSuccess` with `awaitTagDelivery`. */
+export const goToThankYou = (): void => {
+  window.location.assign(THANK_YOU_PATH);
+};
+
 /** Read a field's trimmed value, by `name`, without caring which kind it is. */
 export const fieldValue = (form: HTMLFormElement, name: string): string => {
   const el = form.elements.namedItem(name);

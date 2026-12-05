@@ -22,7 +22,15 @@
  * had happened to the three forms Phase 2 consolidated.
  */
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { LEAD_EVENT } from '../src/lib/lead-submit';
+import { LEAD_EVENT, goToThankYou } from '../src/lib/lead-submit';
+
+/* A stored lead leaves for /thank-you/ (5 Dec 2026). The navigation itself is
+   replaced by a spy, so a test can see that it happened, once, and when. */
+vi.mock('../src/lib/lead-submit', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../src/lib/lead-submit')>()),
+  goToThankYou: vi.fn(),
+}));
+const thankYou = vi.mocked(goToThankYou);
 import { wireQuickQuote } from '../src/lib/quick-quote';
 import { recordTouch } from '../src/lib/attribution';
 import { VALID_LEAD, choose, fill, quickQuoteMarkup } from './fixtures/quick-quote';
@@ -68,6 +76,7 @@ beforeEach(() => {
   sessionStorage.clear();
   localStorage.clear();
   vi.restoreAllMocks();
+  thankYou.mockClear();
 });
 
 /* ---------- 1. one contact method is enough ------------------------------ */
@@ -93,7 +102,7 @@ describe('the required fields', () => {
       message: '',
     });
     expect(leadEvents()).toHaveLength(1);
-    expect(confirmation()).not.toBeNull();
+    expect(thankYou).toHaveBeenCalledTimes(1);
   });
 
   it.each(['name', 'business-name', 'email', 'city'])(
@@ -337,8 +346,14 @@ describe('the short form uses the site pipeline, not its own', () => {
     ]) {
       expect(serialised).not.toContain(pii);
     }
-    /* Only the allowlisted keys survive. */
-    expect(Object.keys(leadEvents()[0]!).sort()).toEqual(['event', 'form_id']);
+    /* Only the allowlisted keys survive, beside GTM's own delivery keys,
+       which GTM strips and which carry no data. */
+    expect(Object.keys(leadEvents()[0]!).sort()).toEqual([
+      'event',
+      'eventCallback',
+      'eventTimeout',
+      'form_id',
+    ]);
   });
 
   it('answers a honeypot hit like a success, without posting or converting', async () => {
@@ -538,46 +553,40 @@ describe('errors are announced, not just coloured', () => {
   });
 });
 
-describe('success is announced, and the visitor keeps their place', () => {
-  it('replaces the form with a focusable status box', async () => {
+describe('a stored lead goes to the thank-you page', () => {
+  it('navigates once, after the conversion event has been pushed', async () => {
     vi.spyOn(globalThis, 'fetch').mockResolvedValue(ok());
+    let eventsAtNavigation = -1;
+    thankYou.mockImplementation(() => {
+      eventsAtNavigation = leadEvents().length;
+    });
+    const form = ready(VALID_LEAD);
+
+    await submit(form, 3);
+
+    expect(thankYou).toHaveBeenCalledTimes(1);
+    expect(eventsAtNavigation).toBe(1);
+  });
+
+  it('does not navigate when the lead was not stored', async () => {
+    vi.spyOn(globalThis, 'fetch').mockResolvedValue(status(500));
     const form = ready(VALID_LEAD);
 
     await submit(form);
 
-    const box = confirmation()!;
-    expect(box).not.toBeNull();
-    expect(box.getAttribute('role')).toBe('status');
-    expect(box.getAttribute('tabindex')).toBe('-1');
-    expect(document.activeElement).toBe(box);
-    /* The form is gone, so there is nothing left to submit twice. */
-    expect(document.querySelector('form[data-quick-quote]')).toBeNull();
+    expect(thankYou).not.toHaveBeenCalled();
+    expect(document.querySelector('form[data-quick-quote]')).not.toBeNull();
   });
 
-  it('says what happens next and offers the phone number', async () => {
+  it('a honeypot hit stays on the page and shows the confirmation', async () => {
     vi.spyOn(globalThis, 'fetch').mockResolvedValue(ok());
     const form = ready(VALID_LEAD);
+    (form.elements.namedItem('company-website') as HTMLInputElement).value = 'http://spam.example';
 
     await submit(form);
 
-    const text = confirmation()!.textContent ?? '';
-    expect(text).toContain('within 2 hours');
-    expect(confirmation()!.querySelector('a')?.getAttribute('href')).toBe('tel:+14168034880');
-  });
-
-  it("repeats the page's own reply promise when the form carries one", async () => {
-    vi.spyOn(globalThis, 'fetch').mockResolvedValue(ok());
-    document.body.innerHTML = quickQuoteMarkup();
-    const form = document.querySelector<HTMLFormElement>('form[data-quick-quote]')!;
-    form.dataset.replyPromise = 'within one business day';
-    wireQuickQuote(form, { tokenWaitMs: 50, tagDeliveryTimeoutMs: 50 });
-    fill(form, VALID_LEAD);
-
-    await submit(form);
-
-    const text = confirmation()!.textContent ?? '';
-    expect(text).toContain('An account executive will reply within one business day.');
-    expect(text).not.toContain('within 2 hours');
+    expect(thankYou).not.toHaveBeenCalled();
+    expect(confirmation()).not.toBeNull();
   });
 });
 
