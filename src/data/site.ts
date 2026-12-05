@@ -44,6 +44,9 @@ export const site = {
      Ads, GA4, Microsoft UET, conversion linker — is configured inside the
      container, not here. See src/components/GoogleTagManager.astro. */
   gtmId: 'GTM-5W69BTJQ',
+  /* The client's Google Ads tag, added in the head of every public page on
+     5 Dec 2026, alongside the container. See src/components/GoogleAdsTag.astro. */
+  googleAdsId: 'AW-18472921801',
   /* Hostnames the GTM container may load on. Anything else — a local dev
      server, a *.workers.dev URL, a branch preview — loads nothing at all.
      This is the only guard; see src/components/GoogleTagManager.astro.

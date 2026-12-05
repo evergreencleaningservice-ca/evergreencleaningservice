@@ -31,7 +31,7 @@
  * moves the field the visitor is about to correct.
  */
 
-import { fieldValue, wireLeadForm } from './lead-submit';
+import { fieldValue, goToThankYou, wireLeadForm } from './lead-submit';
 import { REPLY_PROMISE } from '../data/landing';
 
 /**
@@ -279,7 +279,10 @@ export function wireQuickQuote(form: HTMLFormElement, options: QuickQuoteOptions
       page_url: location.href,
     }),
 
-    onSuccess: confirm,
+    /* A stored lead goes to /thank-you/, once GTM has delivered the
+       lead_form_submission tags, so the navigation cannot abort them. */
+    onSuccess: goToThankYou,
+    awaitTagDelivery: true,
     /* Mimics success without storing, navigating or reporting a conversion. */
     onHoneypot: confirm,
     onError: fail,
