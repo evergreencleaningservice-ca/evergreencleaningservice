@@ -1,5 +1,7 @@
 ---
 title: "Request a Quote"
+# The <title> only; the H1 stays "Request a Quote". Wording from the description below.
+seoTitle: "Free Commercial Cleaning Quote in Toronto"
 description: "Request a free commercial cleaning quote in Toronto and the GTA. Tell us about your building and we will arrange a walkthrough and written proposal."
 ---
 
