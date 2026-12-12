@@ -30,7 +30,7 @@ vi.mock('@neondatabase/serverless', () => ({
 
 const worker = (await import('../../src/worker')).default;
 const { clearFeatures, csvCell } = await import('../../src/lib/admin/api');
-const { forgetLive } = await import('../../src/lib/admin/live-posts');
+const { forgetLive, injectList } = await import('../../src/lib/admin/live-posts');
 const { codeHash, safeReturn, seal, sessionCookie } = await import('../../src/lib/admin/session');
 
 const WWW = 'https://www.evergreencleaningservice.ca';
@@ -645,5 +645,31 @@ describe('posts published from the admin, on the site', () => {
     };
     expect(await (await site('/insights/')).text()).toBe(INSIGHTS_HTML);
     expect((await site('/clean-teeth/')).status).toBe(404);
+  });
+});
+
+describe('publication dates on mixed blog listings', () => {
+  const post = (slug: string, at: string) => ({
+    slug, title: slug, excerpt: 'A post', image: null, image_alt: null, published_at: at,
+  });
+  const html = '<div class="post-list"><article class="list-article" data-published-at="2026-11-20T00:00:00.000Z" data-astro-cid-test><time datetime="2026-11-20">November 20, 2026</time><a href="/static/" rel="bookmark">Static</a></article></div>';
+
+  it('merges unsorted admin entries with static entries newest first', () => {
+    const result = injectList(html, [
+      post('older', '2026-11-01T00:00:00.000Z'),
+      post('newer', '2026-12-01T00:00:00.000Z'),
+    ]);
+    const positions = ['/newer/', '/static/', '/older/'].map((href) => result.indexOf(href));
+    expect(positions.every((position) => position >= 0)).toBe(true);
+    expect(positions).toEqual([...positions].sort((a, b) => a - b));
+    expect(result).toContain('datetime="2026-12-01"');
+    expect(result).toContain('>December 1, 2026</time>');
+    expect(result).toContain('Published <time');
+    expect(result).toContain('data-astro-cid-test');
+  });
+
+  it('keeps a static entry once if its slug also exists in the admin', () => {
+    const result = injectList(html, [post('static', '2026-11-20T00:00:00.000Z')]);
+    expect(result.match(/rel="bookmark"/g)).toHaveLength(1);
   });
 });

@@ -25,9 +25,9 @@
  * featured image's 480/720 (or 768) AVIF/WebP/JPEG set (src/lib/thumb.ts),
  * drawn into the same 300x150 box.
  *
- * The meta line now reads the month the post was published, or last revised
- * where it was (SEO audit, visual finding 5): "Blog" on every card of a
- * blog said nothing. The month, not the day — the day is on the post itself.
+ * Each entry shows its full publication date above the headline. Listings
+ * sort by pubDate, so an article's update date must not replace this date;
+ * revisions are labelled separately on the article itself.
  */
 import { excerpt } from '../lib/excerpt';
 import { intrinsic, thumbSet } from '../lib/thumb';
@@ -46,13 +46,14 @@ type Entry = {
   };
 };
 
-/* `en-CA` with the long month: "November 2026". UTC, so a date written as a
-   day in front matter does not slip into the previous month in the build's
-   own time zone. */
-const monthLabel = new Intl.DateTimeFormat('en-CA', { year: 'numeric', month: 'long', timeZone: 'UTC' });
-const monthOf = (post: Entry) => {
-  const d = new Date(post.data.updatedDate ?? post.data.pubDate);
-  return { iso: d.toISOString().slice(0, 7), label: monthLabel.format(d) };
+/* Publication dates in front matter are calendar dates. UTC preserves the
+   recorded day regardless of the build machine's time zone. */
+const dateLabel = new Intl.DateTimeFormat('en-CA', {
+  year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC',
+});
+const publicationOf = (post: Entry) => {
+  const d = new Date(post.data.pubDate);
+  return { iso: d.toISOString().slice(0, 10), label: dateLabel.format(d) };
 };
 
 interface Props {
@@ -79,7 +80,7 @@ const SIZES = '(min-width: 941px) 300px, (min-width: 576px) 510px, calc(100vw - 
 <div class:list={['post-list', flush && 'is-flush']} data-reveal="flow">
   {
     posts.map((post, i) => (
-      <article class="list-article">
+      <article class="list-article" data-published-at={new Date(post.data.pubDate).toISOString()}>
         {post.data.image && (
           <div class="list-article-thumb">
             <a href={`/${toSlug(post)}/`} tabindex="-1" aria-hidden="true">
@@ -111,8 +112,8 @@ const SIZES = '(min-width: 941px) 300px, (min-width: 576px) 510px, calc(100vw - 
         <div class="list-article-content">
           <div class="list-article-meta">
             {(() => {
-              const m = monthOf(post);
-              return <time datetime={m.iso}>{m.label}</time>;
+              const date = publicationOf(post);
+              return <>Published <time datetime={date.iso}>{date.label}</time></>;
             })()}
           </div>
           <header class="entry-header">
