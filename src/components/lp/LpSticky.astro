@@ -19,6 +19,16 @@
  * form. Hiding it whenever the form was merely on screen was tried and
  * dropped: the quote pages show the form in the first screen, and the call
  * button would have vanished on arrival.
+ *
+ * 12 Dec 2026 (client, from a phone screenshot): the bar sat across the
+ * form's fields before anyone had touched them. So it now also steps aside
+ * while the form card fills the strip of screen the bar would cover — the
+ * bottom 76px — and returns once the form has scrolled up past it or is
+ * still below it. That is narrower than "whenever the form is on screen":
+ * the bar is hidden only when it would actually cover the form. On arrival
+ * that means no bar on the quote pages, and the trade is deliberate: the
+ * header shows the number at the top of the same screen, and the form note
+ * carries it under the button.
  */
 import { nap } from '../../data/site';
 
@@ -28,7 +38,32 @@ interface Props {
 const { quoteAnchor } = Astro.props;
 ---
 
-<div class="lpx-sticky">
+<div class="lpx-sticky" data-sticky-for={quoteAnchor}>
   <a class="lpx-sticky-call" href={nap.phoneHref} data-call data-call-location="paid_sticky">Call {nap.phoneDisplay}</a>
   <a class="lpx-sticky-quote" href={`#${quoteAnchor}`} data-quote-cta data-cta-location="paid_sticky">Get a quote</a>
 </div>
+
+<script>
+  /* Hide the bar while the form card occupies the strip it would cover.
+     The observer's root is shrunk to that bottom strip; recomputed on
+     resize, because the strip is a pixel height off the viewport's bottom. */
+  const BAR = 76;
+  document.querySelectorAll<HTMLElement>('[data-sticky-for]').forEach((bar) => {
+    const form = document.getElementById(bar.dataset.stickyFor ?? '');
+    const target = form?.closest('.lpx-form-card') ?? form;
+    if (!target || !('IntersectionObserver' in window)) return;
+
+    let io: IntersectionObserver | null = null;
+    const watch = () => {
+      io?.disconnect();
+      const top = Math.max(0, window.innerHeight - BAR);
+      io = new IntersectionObserver(
+        ([entry]) => bar.classList.toggle('is-over-form', entry.isIntersecting),
+        { rootMargin: `-${top}px 0px 0px 0px` }
+      );
+      io.observe(target);
+    };
+    watch();
+    window.addEventListener('resize', watch, { passive: true });
+  });
+</script>

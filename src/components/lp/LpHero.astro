@@ -67,6 +67,30 @@ const iconFor = (text: string): Icon =>
   : /quoted|site visit|walkthrough/i.test(text) ? 'clipboard'
   : 'check';
 
+/**
+ * THE PROOF CARDS (12 Dec 2026, client reference: a row of proof cards
+ * straddling the bottom edge of the hero). Each card: an icon and a short
+ * kicker, one large figure, and the point's own wording as the caption, so
+ * the sentence the Google Ads quote is still on the page word for word.
+ *
+ * No rating card. The reference leads with review-platform scores, and this
+ * site has no verified aggregate: `googleProfile` in src/data/reviews.ts is
+ * undefined until the real figures are copied from the Google Business
+ * Profile. A number here without that would be exactly the invented rating
+ * Phase 7 removed.
+ */
+const CARD: Record<Icon, { kicker: string; big: string }> = {
+  award: { kicker: 'Established', big: '1989' },
+  shield: { kicker: 'Licensed & insured', big: 'WSIB' },
+  clock: { kicker: 'Fast reply', big: '2 hours' },
+  handshake: { kicker: 'Your quote', big: 'No strings' },
+  clipboard: { kicker: 'Pricing', big: 'Per project' },
+  gift: { kicker: 'Offer', big: '1st month' },
+  tag: { kicker: 'Rates', big: 'From $30/hr' },
+  calendar: { kicker: 'Contract', big: '30 days' },
+  check: { kicker: 'Evergreen', big: '✓' },
+};
+
 const isOffer = (text: string) => /month free|\$\d|notice|cancel/i.test(text);
 const proof = trust.filter((t) => !isOffer(t));
 const offer = trust.filter(isOffer);
@@ -136,21 +160,9 @@ const srcset = (base: string, ext: string) =>
       </div>
     </div>
 
-    <div class="lpx-trust-wrap">
-      <ul class="lpx-trust" aria-label="Why Evergreen">
-        {
-          proof.map((point) => (
-            <li>
-              <svg class="lpx-trust-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                <path d={PATHS[iconFor(point)]} />
-              </svg>
-              <span>{point}</span>
-            </li>
-          ))
-        }
-      </ul>
-      {
-        offer.length > 0 && (
+    {
+      offer.length > 0 && (
+        <div class="lpx-trust-wrap">
           <div class="lpx-offer">
             <p class="lpx-offer-title">On a recurring contract</p>
             <ul class="lpx-trust lpx-trust-offer">
@@ -164,8 +176,30 @@ const srcset = (base: string, ext: string) =>
               ))}
             </ul>
           </div>
-        )
-      }
-    </div>
+        </div>
+      )
+    }
   </div>
 </section>
+
+<div class="lpx-proof-wrap">
+  <div class="lpx-wrap">
+    <ul class="lpx-proof" aria-label="Why Evergreen">
+      {
+        proof.map((point) => {
+          const icon = iconFor(point);
+          return (
+            <li>
+              <svg class="lpx-trust-icon lpx-proof-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d={PATHS[icon]} />
+              </svg>
+              <p class="lpx-proof-kicker">{CARD[icon].kicker}</p>
+              <p class="lpx-proof-big" aria-hidden="true">{CARD[icon].big}</p>
+              <p class="lpx-proof-caption">{point}</p>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </div>
+</div>

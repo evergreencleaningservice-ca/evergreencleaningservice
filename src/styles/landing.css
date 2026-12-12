@@ -22,7 +22,7 @@
 /* ---------- hero ---------- */
 
 .lpx-hero {
-  padding: 30px 0 40px;
+  padding: 30px 0 64px;
   background: linear-gradient(180deg, #f6f8f5 0%, #fff 100%);
 }
 
@@ -104,7 +104,7 @@
 
 @media (min-width: 941px) {
   .lpx-hero {
-    padding: 52px 0 56px;
+    padding: 52px 0 108px;
   }
 
   .lpx-hero.has-media::after {
@@ -149,6 +149,7 @@
       'pitch form'
       'trust form';
     grid-template-rows: auto 1fr;
+    /* With no offer card (post-construction) the pitch takes both rows. */
     gap: 26px 44px;
     align-items: start;
   }
@@ -239,13 +240,12 @@
 
 /* ---------- the trust points ----------
 
-   Two groups with icons (12 Dec 2026, client): what the business is, and the
-   offer on a recurring contract. Below the form on a phone (DOM order), under
-   the pitch on a desktop (grid areas, below). */
+   12 Dec 2026, after the client's reference: the four proof points are a
+   row of cards straddling the bottom edge of the hero (`.lpx-proof`), and
+   the recurring-contract offer is a card under the pitch (`.lpx-offer`).
+   Both come after the form in the page, so a phone shows the form first. */
 
 .lpx-trust-wrap {
-  display: grid;
-  gap: 18px;
   min-width: 0;
 }
 
@@ -254,13 +254,7 @@
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 14px 20px;
-}
-
-@media (min-width: 480px) {
-  .lpx-trust {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+  gap: 12px;
 }
 
 .lpx-trust li {
@@ -275,9 +269,9 @@
 
 .lpx-trust-icon {
   flex: 0 0 auto;
-  width: 40px;
-  height: 40px;
-  padding: 9px;
+  width: 34px;
+  height: 34px;
+  padding: 7px;
   border-radius: 50%;
   background: rgba(77, 140, 43, 0.12);
   fill: none;
@@ -287,8 +281,6 @@
   stroke-linejoin: round;
 }
 
-/* The offer: its own card, so it reads as an offer rather than as three
-   more facts, and the fine print in the footer has something to qualify. */
 .lpx-offer {
   padding: 16px 18px;
   border: 1px solid rgba(77, 140, 43, 0.35);
@@ -307,15 +299,7 @@
   color: var(--brand-dark);
 }
 
-.lpx-trust-offer {
-  grid-template-columns: 1fr;
-  gap: 12px;
-}
-
 .lpx-trust-offer .lpx-trust-icon {
-  width: 34px;
-  height: 34px;
-  padding: 7px;
   background: #fff;
 }
 
@@ -327,12 +311,130 @@
   }
 }
 
-/* On a phone the points follow the form, in a band of their own. */
-@media (max-width: 940px) {
-  .lpx-trust-wrap {
-    margin-top: 8px;
-    padding-top: 26px;
-    border-top: 1px solid var(--rule);
+/* The proof row. Pulled up over the hero's bottom edge; the hero keeps
+   matching room at the bottom so nothing in it is covered. */
+.lpx-proof-wrap {
+  position: relative;
+  z-index: 2;
+  margin-top: -36px;
+}
+
+.lpx-proof {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 14px 34px rgba(15, 23, 42, 0.12);
+  overflow: hidden;
+}
+
+/* A PHONE: one compact row per point, icon on the left and the figure and
+   caption beside it. Two cards a row (the first attempt) left about 150px
+   per card, and every kicker, figure and caption wrapped. The kicker is
+   dropped here: beside the figure and the caption it says nothing new. */
+.lpx-proof li {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  grid-template-areas:
+    'icon big'
+    'icon caption';
+  column-gap: 14px;
+  align-items: center;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--rule);
+  min-width: 0;
+}
+
+.lpx-proof li:last-child {
+  border-bottom: 0;
+}
+
+.lpx-proof-icon {
+  grid-area: icon;
+  align-self: center;
+  width: 40px;
+  height: 40px;
+  padding: 9px;
+}
+
+.lpx-proof-kicker {
+  display: none;
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--ink-heading);
+}
+
+.lpx-proof-big {
+  grid-area: big;
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--ink-heading);
+}
+
+.lpx-proof-caption {
+  grid-area: caption;
+  margin: 2px 0 0;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+/* A TABLET AND UP: the reference's cards, four across from 941px. */
+@media (min-width: 941px) {
+  .lpx-proof-wrap {
+    margin-top: -64px;
+  }
+
+  .lpx-proof {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .lpx-proof li {
+    grid-template-columns: 28px minmax(0, 1fr);
+    grid-template-areas:
+      'icon kicker'
+      'big big'
+      'caption caption';
+    column-gap: 8px;
+    row-gap: 0;
+    align-items: center;
+    align-content: start;
+    padding: 26px 26px 24px;
+    border-bottom: 0;
+    border-right: 1px solid var(--rule);
+  }
+
+  .lpx-proof li:last-child {
+    border-right: 0;
+  }
+
+  .lpx-proof-icon {
+    width: 28px;
+    height: 28px;
+    padding: 5px;
+  }
+
+  .lpx-proof-kicker {
+    display: block;
+    grid-area: kicker;
+  }
+
+  .lpx-proof-big {
+    margin: 12px 0 6px;
+    font-size: clamp(1.5rem, 1rem + 1.2vw, 2.125rem);
+    line-height: 1.1;
+  }
+
+  .lpx-proof-caption {
+    margin: 0;
   }
 }
 
@@ -709,7 +811,8 @@
 /* Slid off the bottom while focus is inside the quote form — the visitor is
    typing, usually with the keyboard open. `visibility` follows the slide, so
    its links leave the tab order too. */
-body:has(.qq:focus-within) .lpx-sticky {
+body:has(.qq:focus-within) .lpx-sticky,
+.lpx-sticky.is-over-form {
   transform: translateY(100%);
   visibility: hidden;
   transition:
@@ -719,7 +822,8 @@ body:has(.qq:focus-within) .lpx-sticky {
 
 @media (prefers-reduced-motion: reduce) {
   .lpx-sticky,
-  body:has(.qq:focus-within) .lpx-sticky {
+  body:has(.qq:focus-within) .lpx-sticky,
+  .lpx-sticky.is-over-form {
     transition: none;
   }
 }
