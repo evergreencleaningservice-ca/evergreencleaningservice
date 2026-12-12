@@ -811,7 +811,8 @@
 /* Slid off the bottom while focus is inside the quote form — the visitor is
    typing, usually with the keyboard open. `visibility` follows the slide, so
    its links leave the tab order too. */
-body:has(.qq:focus-within) .lpx-sticky {
+body:has(.qq:focus-within) .lpx-sticky,
+.lpx-sticky.is-over-form {
   transform: translateY(100%);
   visibility: hidden;
   transition:
@@ -821,7 +822,8 @@ body:has(.qq:focus-within) .lpx-sticky {
 
 @media (prefers-reduced-motion: reduce) {
   .lpx-sticky,
-  body:has(.qq:focus-within) .lpx-sticky {
+  body:has(.qq:focus-within) .lpx-sticky,
+  .lpx-sticky.is-over-form {
     transition: none;
   }
 }

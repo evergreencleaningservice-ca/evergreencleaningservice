@@ -527,6 +527,11 @@ describe('the mobile sticky bar', () => {
     expect(reserved).toBeGreaterThanOrEqual(barHeight);
   });
 
+  it.each(PAGES)('$name steps the bar aside while it would cover the form', ({ name, anchor }) => {
+    expect(html[name]).toContain(`data-sticky-for="${anchor}"`);
+    expect(builtCss()).toMatch(/\.lpx-sticky\.is-over-form\{[^}]*translateY\(100%\)/);
+  });
+
   it('the bar is hidden on anything wider than a phone', () => {
     const css = builtCss();
     expect(css).toMatch(/@media \(width>=768px\)\{\.lpx-sticky\{display:none\}\}/);
@@ -663,7 +668,7 @@ describe('the 12 Dec 2026 layout', () => {
     const trust = h.indexOf('class="lpx-trust-wrap');
     expect(trust).toBeGreaterThan(form);
     /* every one of the seven points carries a decorative icon */
-    const icons = h.slice(trust).match(/<svg class="lpx-trust-icon"[^>]*aria-hidden="true"/g) ?? [];
+    const icons = h.slice(trust).match(/<svg class="lpx-trust-icon[^"]*"[^>]*aria-hidden="true"/g) ?? [];
     expect(icons).toHaveLength(7);
   });
 

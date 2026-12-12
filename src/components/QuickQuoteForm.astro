@@ -232,7 +232,7 @@ const ph = (text: string) => (placeholderLabels ? text : undefined);
   <div class="qq-field">
     <label class={labelClass} for={f('services')}>Service needed</label>
     <select id={f('services')} name="services">
-      <option value="">{placeholderLabels ? 'Service (optional)' : 'Choose one'}</option>
+      <option value="">{placeholderLabels ? 'Service type' : 'Choose one'}</option>
       {SERVICE_OPTIONS.map((service) => <option value={service}>{SERVICE_LABELS[service]}</option>)}
     </select>
   </div>
