@@ -653,3 +653,45 @@ describe('the hero photograph', () => {
     expect(ratio).toBeGreaterThanOrEqual(4.5);
   });
 });
+
+/* --- 12 Dec 2026: the client's visual changes ------------------------------ */
+
+describe('the 12 Dec 2026 layout', () => {
+  it.each(PAGES.map((p) => p.name))('%s: the trust points come after the form in the page', (name) => {
+    const h = html[name];
+    const form = h.search(/<form\b[^>]*data-quick-quote/i);
+    const trust = h.indexOf('class="lpx-trust-wrap');
+    expect(trust).toBeGreaterThan(form);
+    /* every one of the seven points carries a decorative icon */
+    const icons = h.slice(trust).match(/<svg class="lpx-trust-icon"[^>]*aria-hidden="true"/g) ?? [];
+    expect(icons).toHaveLength(7);
+  });
+
+  it.each(PAGES.map((p) => p.name))('%s: placeholders instead of visible labels, names kept', (name) => {
+    const form = leadForm(name);
+    for (const field of ['name', 'business-name', 'email', 'phone', 'city', 'message']) {
+      expect(control(form, field), field).toMatch(/placeholder="[^"]+"/);
+    }
+    /* the labels are still there for assistive technology, just hidden */
+    expect(form.match(/<label\b[^>]*class="[^"]*qq-sr/g)?.length).toBe(7);
+  });
+
+  it.each(PAGES.map((p) => p.name))('%s: the form heading and button do not say "free"', (name) => {
+    const form = leadForm(name);
+    const heading = form.match(/<h2\b[^>]*qq-heading[^>]*>([^<]*)</)?.[1] ?? '';
+    const button = form.match(/<button\b[^>]*qq-submit[^>]*>([^<]*)</)?.[1] ?? '';
+    expect(heading).not.toMatch(/free/i);
+    expect(button).not.toMatch(/free/i);
+  });
+
+  it.each(PAGES.map((p) => p.name))('%s: carries FAQs, visible and in FAQPage JSON-LD', (name) => {
+    expect(html[name]).toMatch(/class="blk-faq"/);
+    expect(html[name]).toMatch(/"@type":"FAQPage"/);
+  });
+
+  it.each(PAGES.map((p) => p.name))('%s: without a v3 key the checkbox stays, so the form is never unprotected', (name) => {
+    if (process.env.PUBLIC_RECAPTCHA_V3_SITE_KEY || TURNSTILE) return;
+    expect(leadForm(name)).toMatch(CAPTCHA_MARKUP);
+    expect(leadForm(name)).not.toMatch(/data-captcha-version="v3"/);
+  });
+});

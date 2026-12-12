@@ -36,6 +36,55 @@ interface Props {
 
 const { eyebrow, heading, sub, image, imageAlt, trust = TRUST_POINTS } = Astro.props;
 
+/**
+ * THE TRUST POINTS, WITH ICONS, IN TWO GROUPS (12 Dec 2026, client).
+ *
+ * On a phone they sat between the sub-line and the form as seven ticked
+ * lines, a solid block the visitor scrolled through before reaching the
+ * form. They now render AFTER the form in the DOM, so on a phone the form
+ * comes first and the points follow it, below the first screen. On a
+ * desktop the grid puts them back under the pitch, beside the form.
+ *
+ * Two groups rather than one list: what the business IS (since 1989, WSIB,
+ * the reply, no obligation) and the OFFER for recurring contracts (first
+ * month, the rate, the notice period), which the footer's fine print
+ * qualifies. The wording of every point is unchanged: the Google Ads quote
+ * it (see src/data/landing.ts). Only the presentation is new.
+ *
+ * The icon is chosen from the point's own words, so a page that passes its
+ * own `trust` (post-construction) gets sensible icons without a second list
+ * to keep in step. An unmatched point gets the tick.
+ */
+type Icon = 'award' | 'shield' | 'clock' | 'handshake' | 'gift' | 'tag' | 'calendar' | 'clipboard' | 'check';
+const iconFor = (text: string): Icon =>
+  /since \d{4}/i.test(text) ? 'award'
+  : /wsib|bonded|insured/i.test(text) ? 'shield'
+  : /reply|hour/i.test(text) ? 'clock'
+  : /obligation/i.test(text) ? 'handshake'
+  : /month free/i.test(text) ? 'gift'
+  : /\$\d/.test(text) ? 'tag'
+  : /notice|cancel/i.test(text) ? 'calendar'
+  : /quoted|site visit|walkthrough/i.test(text) ? 'clipboard'
+  : 'check';
+
+const isOffer = (text: string) => /month free|\$\d|notice|cancel/i.test(text);
+const proof = trust.filter((t) => !isOffer(t));
+const offer = trust.filter(isOffer);
+
+/* Stroked 24px icons, drawn here rather than fetched: seven tiny requests on
+   the first screen of a paid click would cost more than the icons are worth. */
+const PATHS: Record<Icon, string> = {
+  award: 'M12 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12Zm-3.5-1.2L7 21l5-3 5 3-1.5-7.2',
+  shield: 'M12 3 4.5 6v5.5c0 4.6 3.2 8.3 7.5 9.5 4.3-1.2 7.5-5 7.5-9.5V6L12 3Zm-3 9 2 2 4-4',
+  clock: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm0-13v4.5l3 2',
+  handshake: 'M4 12h3l3.5-3.5a2 2 0 0 1 2.8 0L15 10M20 12h-3l-4.5 4.5a1.8 1.8 0 0 1-2.5 0l-.5-.5M7 12l3 3M2 9l2 3m18-3-2 3',
+  gift: 'M4 11h16v10H4zM3 7h18v4H3zm9 0v14M12 7S10.5 3 8 3.5 7 7 12 7Zm0 0s1.5-4 4-3.5S17 7 12 7Z',
+  tag: 'M3 12V4h8l10 10-8 8L3 12Zm5-4.5h.01',
+  calendar: 'M4 6h16v15H4zM4 10h16M8 3v4m8-4v4m-6.5 8.5 5 0',
+  clipboard: 'M9 4h6v3H9zM7 5.5H5V21h14V5.5h-2M9 12h6m-6 4h4',
+  check: 'M5 12.5 10 17l9-10',
+};
+
 /* Matches the homepage hero's set, because it is the same set. */
 const WIDTHS = [480, 768, 1000, 1600] as const;
 const NATURAL = { width: 1600, height: 667 };
@@ -79,16 +128,44 @@ const srcset = (base: string, ext: string) =>
       {eyebrow && <p class="lpx-eyebrow">{eyebrow}</p>}
       <h1>{heading}</h1>
       <p class="lpx-sub">{sub}</p>
-
-      <ul class="lpx-trust">
-        {trust.map((point) => <li>{point}</li>)}
-      </ul>
     </div>
 
     <div class="lpx-form-col">
       <div class="lpx-form-card">
         <slot />
       </div>
+    </div>
+
+    <div class="lpx-trust-wrap">
+      <ul class="lpx-trust" aria-label="Why Evergreen">
+        {
+          proof.map((point) => (
+            <li>
+              <svg class="lpx-trust-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d={PATHS[iconFor(point)]} />
+              </svg>
+              <span>{point}</span>
+            </li>
+          ))
+        }
+      </ul>
+      {
+        offer.length > 0 && (
+          <div class="lpx-offer">
+            <p class="lpx-offer-title">On a recurring contract</p>
+            <ul class="lpx-trust lpx-trust-offer">
+              {offer.map((point) => (
+                <li>
+                  <svg class="lpx-trust-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d={PATHS[iconFor(point)]} />
+                  </svg>
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )
+      }
     </div>
   </div>
 </section>

@@ -23,6 +23,7 @@ import LpSticky from '../../components/lp/LpSticky.astro';
 import LpFormNote from '../../components/lp/LpFormNote.astro';
 import LpProcess from '../../components/lp/LpProcess.astro';
 import LpFaq from '../../components/lp/LpFaq.astro';
+import LpPhotoBand from '../../components/lp/LpPhotoBand.astro';
 import { LANDING_PAGES, type LandingPage } from '../../data/landing-pages';
 
 export function getStaticPaths() {
@@ -45,14 +46,17 @@ const anchor = `${page.slug}-form`;
       id={anchor}
       formId={page.formId}
       heading={page.formHeading}
-      submitLabel="Request my free quote"
+      submitLabel="Get my quote"
       replyPromise={page.replyPromise}
+      placeholderLabels
+      captchaVariant="v3"
     />
     <LpFormNote />
   </LpHero>
 
   <LpReviews heading={page.reviewHeading} names={page.reviewers} />
   <LpBenefits heading={page.benefitsHeading} note={page.benefitsNote} items={page.benefits} />
+  <LpPhotoBand />
   <LpFacilities heading={page.scopeHeading} note={page.scopeNote} items={page.scope} />
   <LpProcess />
   <LpFaq faqs={page.faqs} />
