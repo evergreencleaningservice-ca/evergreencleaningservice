@@ -244,7 +244,7 @@ export function injectList(html: string, posts: LiveSummary[]): string {
         : '';
       /* The same full publication date and placement as static entries. */
       const at = new Date(p.published_at);
-      const meta = `Published <time datetime="${at.toISOString().slice(0, 10)}"${c}>${dateLabel(at)}</time>`;
+      const meta = `<time datetime="${at.toISOString().slice(0, 10)}"${c}>${dateLabel(at)}</time>`;
       return `<article class="list-article" data-published-at="${at.toISOString()}"${c}>${thumb}<div class="list-article-content"${c}><div class="list-article-meta"${c}>${meta}</div><header class="entry-header"${c}><h2 class="entry-title"${c}><a href="${href}" rel="bookmark"${c}>${esc(p.title)}</a></h2></header><div class="entry-excerpt"${c}><p${c}>${esc(p.excerpt)}</p></div></div></article>`;
     })
   const publishedAt = (article: string) => {
