@@ -113,7 +113,7 @@ const SIZES = '(min-width: 941px) 300px, (min-width: 576px) 510px, calc(100vw - 
           <div class="list-article-meta">
             {(() => {
               const date = publicationOf(post);
-              return <>Published <time datetime={date.iso}>{date.label}</time></>;
+              return <time datetime={date.iso}>{date.label}</time>;
             })()}
           </div>
           <header class="entry-header">
