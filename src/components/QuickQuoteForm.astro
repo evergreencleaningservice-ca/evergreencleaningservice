@@ -486,31 +486,13 @@ const ph = (text: string) => (placeholderLabels ? text : undefined);
        on desktop) without out-shouting this component's scoped selectors. */
     min-height: var(--qq-input-height, 38px);
     padding: var(--qq-input-padding, 7px 10px);
-    /* FILLED, NOT OUTLINED. The field is described by its own tint rather
-       than by a rule around it, so a column of inputs reads as a stack of
-       targets instead of a stack of boxes.
-
-       #ebf2fa IS MEASURED, not chosen. Sampled from the reference design's
-       own screenshot: nine probes across all six inputs and the textarea
-       returned the identical value, so it is the fill, not an artefact of
-       one compressed pixel.
-
-       A first attempt used a neutral green-grey (#eef1ec) on the reasoning
-       that the reference's blue is its own brand colour. Side by side that
-       was wrong in the way that matters: at that lightness the field barely
-       separated from white, so the form read as a page with text on it
-       rather than as a set of boxes to fill. The blue is doing structural
-       work here, not brand work — it says "this is where you type" — and it
-       sits under Evergreen's green without competing for it. The button
-       stays green; only the boxes are the reference's.
-
-       A VISIBLE EDGE since 30 Oct 2026. The tint alone is about 1.1:1
-       against the white card, so on a phone several fields read as blank
-       bands (SEO audit; WCAG 1.4.11 asks 3:1 for an input's boundary).
+    /* WHITE FIELDS since Dec 2026, at the client's request; until then
+       they were filled light blue (#ebf2fa). The edge below is what marks
+       each box now, so it has to stay at 3:1 or better (WCAG 1.4.11):
        #7f8a99 is 3.5:1 on white. */
     border: 1px solid #7f8a99;
     border-radius: var(--radius);
-    background: #ebf2fa;
+    background: #fff;
     font-family: inherit;
     font-size: 16px; /* under 16px, iOS zooms the page on focus */
     color: var(--ink-heading);
@@ -519,16 +501,14 @@ const ph = (text: string) => (placeholderLabels ? text : undefined);
       border-color 0.15s ease;
   }
 
-  /* The border is transparent rather than absent so focus and error states
-     have something to colour without the field changing size. */
-  .qq input[type='text']:hover,
-  .qq input[type='tel']:hover,
-  .qq input[type='email']:hover,
-  .qq select:hover,
-  .qq textarea:hover {
-    /* One step deeper than the resting fill, enough to register under a
-       cursor without becoming a second state to read. */
-    background: #e2ecf8;
+  /* :not() keeps an error field's red edge under the cursor. */
+  .qq input[type='text']:not([aria-invalid='true']):hover,
+  .qq input[type='tel']:not([aria-invalid='true']):hover,
+  .qq input[type='email']:not([aria-invalid='true']):hover,
+  .qq select:not([aria-invalid='true']):hover,
+  .qq textarea:not([aria-invalid='true']):hover {
+    /* The edge darkens under a cursor; the fill stays white. */
+    border-color: #5f6b7a;
   }
 
   /* A placeholder is a hint, never the label — every field above keeps its
@@ -541,11 +521,11 @@ const ph = (text: string) => (placeholderLabels ? text : undefined);
        in the field.
 
        SHIPPED ONE STEP DARKER, and this is the one place the reference is
-       not copied exactly. #757575 on #ebf2fa computes to 4.08:1, under the
+       not copied exactly. #757575 on #ebf2fa computed to 4.08:1, under the
        4.5:1 WCAG AA wants for text this size; #6b6b6b is 4.72:1. The two are
        indistinguishable side by side, so the difference costs nothing and
        buys a form that is readable to someone whose eyesight is not the
-       designer's. */
+       designer's. On today's white fields #6b6b6b is 5.3:1. */
     color: #6b6b6b;
     opacity: 1; /* Firefox dims placeholders by default */
   }

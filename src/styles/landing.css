@@ -138,10 +138,11 @@
    * wrap the track has to be allowed to give way, and a fixed width would
    * push the pitch column into overflow instead.
    *
-   * `align-items: center` replaces `start`. The form is the taller element
-   * at every desktop width, so top-aligning left the copy stranded in the
-   * upper half with dead space beneath it. Centring sets the two blocks
-   * against each other's middles, which is what reads as "beside".
+   * The grid stays `align-items: start` so the pitch and the offer card
+   * stack tightly in the left column. The form column alone is centred
+   * (`align-self: center` below): since the form got shorter (Dec 2026) the
+   * left column is the taller one, and a top-aligned form left a gap under
+   * the card. Centring sets the form against the middle of the copy beside it.
    */
   .lpx-hero-grid {
     grid-template-columns: minmax(0, 1fr) minmax(0, 480px);
@@ -160,6 +161,7 @@
 
   .lpx-form-col {
     grid-area: form;
+    align-self: center;
   }
 
   .lpx-trust-wrap {
