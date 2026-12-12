@@ -72,6 +72,7 @@ const relatedSizes = '(min-width: 912px) 428px, (min-width: 561px) calc(50vw - 2
           <p class="guide-category">{guide.category}</p>
           <h1 id="guide-title">{title}</h1>
           <p class="guide-meta">Published <time datetime={pubDate.toISOString().slice(0, 10)}>{longDate}</time>
+            {updatedDate && <><span aria-hidden="true"> · </span> Updated <time datetime={updatedDate.toISOString().slice(0, 10)}>{updatedDate.toLocaleDateString('en-CA', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })}</time></>}
             <span aria-hidden="true"> · </span> {readingMinutes} min read
             <span aria-hidden="true"> · </span> By {author ? <>{authorUrl ? <a href={authorUrl}>{author.name}</a> : author.name}, {author.jobTitle}</> : site.name}</p>
           <p class="guide-intro">{guide.intro}</p>

@@ -13,7 +13,7 @@
  * the post. The shell is never served at its own address.
  *
  * THE LISTS. /insights/ (page one), /sitemap-insights-0.xml and /rss.xml get the live
- * posts added ahead of the repo's. The list entries copy the page's own
+ * posts merged with the repo's. The list entries copy the page's own
  * scoped-style attribute, so they look exactly like the entries beside them.
  *
  * COST. Only a path shaped like a post (/<slug>/) that no file answers ever
@@ -44,10 +44,6 @@ export const SHELL = {
 /** The visible date, worded as PostLayout words it. */
 export const dateLabel = (d: Date) =>
   d.toLocaleDateString('en-CA', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
-
-/** The month on a list entry, worded as PostList words it: "November 2026". */
-export const monthLabel = (d: Date) =>
-  d.toLocaleDateString('en-CA', { year: 'numeric', month: 'long', timeZone: 'UTC' });
 
 export interface LivePost {
   slug: string;
@@ -234,22 +230,34 @@ export const shellProblems = (shell: string): string[] => {
 /** The list entries for /insights/, in PostList's own markup and scoped styles. */
 export function injectList(html: string, posts: LiveSummary[]): string {
   if (!posts.length) return html;
-  const first = html.match(/<article class="list-article"[^>]*>/);
-  if (!first) return html;
-  const c = cidOf(first[0], /^.*$/s);
-  const items = posts
+  const articles = [...html.matchAll(/<article class="list-article"[^>]*>[\s\S]*?<\/article>/g)];
+  if (!articles.length) return html;
+  const first = articles[0];
+  const last = articles[articles.length - 1];
+  const c = cidOf(first[0], /<article[^>]*>/);
+  const existing = new Set(articles.map((a) => a[0].match(/href="([^"]+)"[^>]*rel="bookmark"/)?.[1]));
+  const items = posts.filter((p) => !existing.has('/' + p.slug + '/'))
     .map((p, i) => {
       const href = `/${p.slug}/`;
       const thumb = p.image
         ? `<div class="list-article-thumb"${c}><a href="${href}" tabindex="-1" aria-hidden="true"${c}><img src="${esc(p.image)}" alt="" width="300" height="150" loading="${i < 2 ? 'eager' : 'lazy'}" decoding="async"${c}></a></div>`
         : '';
-      /* The month published, as PostList shows it for the repo's posts. */
+      /* The same full publication date and placement as static entries. */
       const at = new Date(p.published_at);
-      const meta = `<time datetime="${at.toISOString().slice(0, 7)}"${c}>${monthLabel(at)}</time>`;
-      return `<article class="list-article"${c}>${thumb}<div class="list-article-content"${c}><div class="list-article-meta"${c}>${meta}</div><header class="entry-header"${c}><h2 class="entry-title"${c}><a href="${href}" rel="bookmark"${c}>${esc(p.title)}</a></h2></header><div class="entry-excerpt"${c}><p${c}>${esc(p.excerpt)}</p></div></div></article>`;
+      const meta = `Published <time datetime="${at.toISOString().slice(0, 10)}"${c}>${dateLabel(at)}</time>`;
+      return `<article class="list-article" data-published-at="${at.toISOString()}"${c}>${thumb}<div class="list-article-content"${c}><div class="list-article-meta"${c}>${meta}</div><header class="entry-header"${c}><h2 class="entry-title"${c}><a href="${href}" rel="bookmark"${c}>${esc(p.title)}</a></h2></header><div class="entry-excerpt"${c}><p${c}>${esc(p.excerpt)}</p></div></div></article>`;
     })
+  const publishedAt = (article: string) => {
+    const value = article.match(/data-published-at="([^"]+)"/)?.[1]
+      ?? article.match(/<time[^>]*datetime="([^"]+)"/)?.[1];
+    return value ? new Date(value).valueOf() : Number.NEGATIVE_INFINITY;
+  };
+  // Merge by publication date; admin posts must not jump ahead of newer
+  // static entries simply because they came from the database.
+  const combined = [...articles.map((a) => a[0]), ...items]
+    .sort((a, b) => publishedAt(b) - publishedAt(a))
     .join('');
-  return html.replace(first[0], `${items}${first[0]}`);
+  return html.slice(0, first.index!) + combined + html.slice(last.index! + last[0].length);
 }
 
 // ------------------------------------------------------------ serving ---
