@@ -127,6 +127,34 @@ export const captcha = {
     /** Its matching secret. Published by Google, so not a credential. */
     testSecretKey: '6LeIxAcTAAAAAGG-vFI1TnRWxMZNFuojJ4WifJWe',
     verifyUrl: 'https://www.google.com/recaptcha/api/siteverify',
+    /**
+     * INVISIBLE reCAPTCHA v3, on the paid landing pages only (12 Dec 2026,
+     * client: no checkbox on the paid forms).
+     *
+     * v3 is a different key TYPE from the v2 checkbox key above: a v2 key
+     * cannot run v3 and vice versa, so it needs its own pair, registered in
+     * the reCAPTCHA admin console as "Score based (v3)" for
+     * evergreencleaningservice.ca. Until one exists the landing pages keep the
+     * checkbox (SpamGuard falls back), so nothing breaks in the meantime.
+     *
+     *   build   PUBLIC_RECAPTCHA_V3_SITE_KEY=<v3 site key>
+     *   Worker  wrangler secret put RECAPTCHA_V3_SECRET
+     *
+     * Google publishes no v3 test pair, so staging needs the real key with
+     * stage.evergreencleaningservice.ca (a subdomain, covered) — and
+     * localhost added in the console for local testing.
+     */
+    v3: {
+      /** The `action` the page requests and the Worker insists on. */
+      action: 'quote_request',
+      /**
+       * Lowest score accepted, 0.0 (bot) to 1.0 (person). 0.5 is Google's
+       * documented starting point. A refused lead sees the email-and-phone
+       * fallback in the form's error summary, so a false positive can still
+       * reach the business.
+       */
+      minScore: 0.5,
+    },
   },
 } as const;
 

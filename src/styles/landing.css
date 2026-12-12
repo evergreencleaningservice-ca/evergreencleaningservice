@@ -22,7 +22,7 @@
 /* ---------- hero ---------- */
 
 .lpx-hero {
-  padding: 30px 0 26px;
+  padding: 30px 0 40px;
   background: linear-gradient(180deg, #f6f8f5 0%, #fff 100%);
 }
 
@@ -104,7 +104,7 @@
 
 @media (min-width: 941px) {
   .lpx-hero {
-    padding: 44px 0 34px;
+    padding: 52px 0 56px;
   }
 
   .lpx-hero.has-media::after {
@@ -145,8 +145,24 @@
    */
   .lpx-hero-grid {
     grid-template-columns: minmax(0, 1fr) minmax(0, 480px);
-    gap: 44px;
-    align-items: center;
+    grid-template-areas:
+      'pitch form'
+      'trust form';
+    grid-template-rows: auto 1fr;
+    gap: 26px 44px;
+    align-items: start;
+  }
+
+  .lpx-pitch {
+    grid-area: pitch;
+  }
+
+  .lpx-form-col {
+    grid-area: form;
+  }
+
+  .lpx-trust-wrap {
+    grid-area: trust;
   }
 }
 
@@ -221,33 +237,103 @@
   max-width: 54ch;
 }
 
-/* The trust points, one per line. They used to wrap as a flowing row, which
-   paired the two short ones and left the long offer lines alone, so the list
-   read as ragged rather than as a list. */
+/* ---------- the trust points ----------
+
+   Two groups with icons (12 Dec 2026, client): what the business is, and the
+   offer on a recurring contract. Below the form on a phone (DOM order), under
+   the pitch on a desktop (grid areas, below). */
+
+.lpx-trust-wrap {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+}
+
 .lpx-trust {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 7px;
+  gap: 14px 20px;
+}
+
+@media (min-width: 480px) {
+  .lpx-trust {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .lpx-trust li {
   display: flex;
-  align-items: baseline;
-  gap: 7px;
+  align-items: center;
+  gap: 12px;
   font-size: 0.9375rem;
   line-height: 1.4;
   color: var(--ink-heading);
   font-weight: 600;
 }
 
-/* A tick, not a star. A star beside text reads as a rating however the
-   sentence is worded, and there is no verified rating to report. */
-.lpx-trust li::before {
-  content: '✓';
-  color: var(--brand);
-  font-weight: 700;
+.lpx-trust-icon {
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  padding: 9px;
+  border-radius: 50%;
+  background: rgba(77, 140, 43, 0.12);
+  fill: none;
+  stroke: var(--brand-dark);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* The offer: its own card, so it reads as an offer rather than as three
+   more facts, and the fine print in the footer has something to qualify. */
+.lpx-offer {
+  padding: 16px 18px;
+  border: 1px solid rgba(77, 140, 43, 0.35);
+  border-left: 4px solid var(--brand);
+  border-radius: 8px;
+  background: #f2f8ee;
+}
+
+.lpx-offer-title {
+  margin: 0 0 12px;
+  font-family: var(--font-heading);
+  font-size: 0.8125rem;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--brand-dark);
+}
+
+.lpx-trust-offer {
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.lpx-trust-offer .lpx-trust-icon {
+  width: 34px;
+  height: 34px;
+  padding: 7px;
+  background: #fff;
+}
+
+/* On a phone the sub-line's own margin stacked on the grid gap and left a
+   blank band above the form. */
+@media (max-width: 940px) {
+  .lpx-pitch .lpx-sub {
+    margin-bottom: 0;
+  }
+}
+
+/* On a phone the points follow the form, in a band of their own. */
+@media (max-width: 940px) {
+  .lpx-trust-wrap {
+    margin-top: 8px;
+    padding-top: 26px;
+    border-top: 1px solid var(--rule);
+  }
 }
 
 /* ---------- the form column ---------- */
@@ -335,12 +421,18 @@
 /* ---------- generic section ---------- */
 
 .lpx-section {
-  padding: 40px 0 0;
+  padding: 56px 0 0;
+}
+
+@media (min-width: 941px) {
+  .lpx-section {
+    padding-top: 80px;
+  }
 }
 
 .lpx-section h2 {
   font-family: var(--font-heading);
-  font-size: 1.625rem;
+  font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
   font-weight: 800;
   line-height: 1.2;
   color: var(--ink-heading);
@@ -349,7 +441,7 @@
 }
 
 .lpx-section-note {
-  margin: 0 auto 26px;
+  margin: 8px auto 32px;
   max-width: 62ch;
   text-align: center;
   color: var(--ink);
@@ -363,7 +455,7 @@
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 16px;
+  gap: 20px;
 }
 
 @media (min-width: 620px) {
@@ -383,7 +475,7 @@
 }
 
 .lpx-cards li {
-  padding: 18px 18px 16px;
+  padding: 22px 22px 20px;
   border: 1px solid var(--rule);
   border-radius: 8px;
   background: #fff;
@@ -488,7 +580,7 @@
 /* ---------- service area ---------- */
 
 .lpx-areas {
-  margin: 38px 0 0;
+  margin: 64px 0 0;
   padding: 22px 0;
   border-top: 1px solid var(--rule);
   border-bottom: 1px solid var(--rule);
@@ -511,7 +603,7 @@
 /* ---------- final call to action ---------- */
 
 .lpx-final {
-  padding: 42px 0 8px;
+  padding: 56px 0 8px;
   text-align: center;
 }
 
@@ -729,5 +821,57 @@ body:has(.qq:focus-within) .lpx-sticky {
 @media (min-width: 941px) {
   .lpx-steps > li {
     flex-basis: calc((100% - 4 * 16px) / 5);
+  }
+}
+
+/* ---------- photo band ---------- */
+
+.lpx-photos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 18px;
+}
+
+@media (min-width: 620px) {
+  .lpx-photos {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.lpx-photos figure {
+  margin: 0;
+}
+
+.lpx-photos picture {
+  display: block;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #f6f8f5;
+}
+
+.lpx-photos img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.lpx-photos figcaption {
+  margin: 10px 2px 0;
+  font-family: var(--font-heading);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--ink-heading);
+}
+
+/* On a phone, two of the three are enough; the third is a scroll of
+   nothing new. */
+@media (max-width: 619px) {
+  .lpx-photos li:nth-child(n + 3) {
+    display: none;
   }
 }

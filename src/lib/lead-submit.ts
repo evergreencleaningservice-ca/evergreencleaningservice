@@ -61,6 +61,7 @@ declare global {
     dataLayer?: Record<string, unknown>[];
     turnstile?: { reset?: () => void };
     grecaptcha?: { reset?: () => void };
+    wpfRecaptchaV3Refresh?: () => void;
   }
 }
 
@@ -210,6 +211,10 @@ export const fieldValue = (form: HTMLFormElement, name: string): string => {
  * read into `g-recaptcha-hidden` by `SpamGuard`. One of the two is present,
  * never both, and the Worker knows which provider it is verifying against.
  */
+/** 'v3' when the form carries invisible reCAPTCHA v3 (RecaptchaV3.astro). */
+export const captchaVersion = (form: HTMLFormElement): 'v3' | undefined =>
+  form.querySelector('input[data-captcha-version="v3"]') ? 'v3' : undefined;
+
 export const captchaToken = (form: HTMLFormElement): string =>
   fieldValue(form, 'cf-turnstile-response') ||
   fieldValue(form, 'g-recaptcha-hidden') ||
@@ -398,6 +403,9 @@ export function wireLeadForm(form: HTMLFormElement, hooks: LeadFormHooks): void 
           ...attributionPayload(),
           ...hooks.payload(form),
           captcha: captchaToken(form),
+          /* Tells the Worker which secret verifies the token. Only sent for
+             v3, so every other form's body is exactly what it was. */
+          ...(captchaVersion(form) ? { captchaVersion: 'v3' } : {}),
         }),
       });
     } catch {
@@ -446,7 +454,12 @@ export function wireLeadForm(form: HTMLFormElement, hooks: LeadFormHooks): void 
     if (res.status === 403) {
       reportFailure('captcha');
       window.turnstile?.reset?.();
-      window.grecaptcha?.reset?.();
+      if (captchaVersion(form)) {
+        /* v3 has no widget to reset; it needs a fresh token. */
+        window.wpfRecaptchaV3Refresh?.();
+      } else {
+        window.grecaptcha?.reset?.();
+      }
       hooks.onError(form, MESSAGES.captcha);
     } else {
       reportFailure('server');

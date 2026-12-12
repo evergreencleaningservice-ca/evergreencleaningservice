@@ -436,6 +436,27 @@ describe('the captcha token', () => {
     expect(body.captcha).toBe('ts-token');
   });
 
+  it('is flagged as v3 only when the form carries the invisible v3 field', async () => {
+    const fetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValue(ok());
+    const plain = buildForm({ token: 'ts-token' });
+    wireLeadForm(plain, hooks(plain).opts as never);
+    await submit(plain);
+    expect(JSON.parse((fetchSpy.mock.calls[0][1] as RequestInit).body as string)).not.toHaveProperty(
+      'captchaVersion'
+    );
+
+    const v3 = buildForm({ token: '' });
+    v3.insertAdjacentHTML(
+      'beforeend',
+      '<input type="hidden" name="g-recaptcha-hidden" data-captcha-version="v3" value="v3-token" />'
+    );
+    wireLeadForm(v3, hooks(v3).opts as never);
+    await submit(v3);
+    const body = JSON.parse((fetchSpy.mock.calls[1][1] as RequestInit).body as string);
+    expect(body.captchaVersion).toBe('v3');
+    expect(body.captcha).toBe('v3-token');
+  });
+
   it('posts anyway once the wait expires, rather than stranding the visitor', async () => {
     const fetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValue(ok());
     const form = buildForm({ token: '' });

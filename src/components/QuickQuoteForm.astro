@@ -62,6 +62,20 @@ interface Props {
    * Google Ads make (client, 30 Oct 2026).
    */
   replyPromise?: string;
+  /**
+   * Placeholders in place of visible labels (12 Dec 2026, client — the paid
+   * landing pages only). The `<label>`s stay in the markup, visually hidden,
+   * so every field keeps its accessible name; the placeholder only takes
+   * over the visual job, and says "(optional)" where a field is.
+   */
+  placeholderLabels?: boolean;
+  /**
+   * Which reCAPTCHA this form carries. 'v3' is invisible (the landing pages
+   * ask for it); it is used only when a v3 site key was given at build time
+   * (PUBLIC_RECAPTCHA_V3_SITE_KEY), and otherwise falls back to the checkbox
+   * so the form is never left unprotected or unsubmittable. See SpamGuard.
+   */
+  captchaVariant?: 'checkbox' | 'v3';
 }
 
 const {
@@ -72,14 +86,20 @@ const {
   submitLabel = 'Get my free quote',
   eagerCaptcha = false,
   replyPromise = REPLY_PROMISE,
+  placeholderLabels = false,
+  captchaVariant = 'checkbox',
 } = Astro.props;
 const f = (name: string) => `${id}-${name}`;
+/* Visible label, or a visually hidden one with the placeholder doing the
+   visual job. */
+const labelClass = placeholderLabels ? 'qq-label qq-sr' : 'qq-label';
+const ph = (text: string) => (placeholderLabels ? text : undefined);
 
 
 ---
 
 <form
-  class="qq"
+  class:list={['qq', placeholderLabels && 'qq-compact']}
   id={id}
   method="post"
   action="#"
@@ -109,11 +129,12 @@ const f = (name: string) => `${id}-${name}`;
 
   <div class="qq-row">
   <div class="qq-field">
-    <label class="qq-label" for={f('name')}>Name <span class="qq-req">*</span></label>
+    <label class={labelClass} for={f('name')}>Name <span class="qq-req">*</span></label>
     <input
       type="text"
       id={f('name')}
       name="name"
+      placeholder={ph('Your name')}
       autocomplete="name"
       autocapitalize="words"
       required
@@ -123,13 +144,14 @@ const f = (name: string) => `${id}-${name}`;
   </div>
 
   <div class="qq-field">
-    <label class="qq-label" for={f('business-name')}>
+    <label class={labelClass} for={f('business-name')}>
       Name of Business <span class="qq-req">*</span>
     </label>
     <input
       type="text"
       id={f('business-name')}
       name="business-name"
+      placeholder={ph('Business name')}
       autocomplete="organization"
       required
       aria-describedby={f('business-name-error')}
@@ -140,11 +162,12 @@ const f = (name: string) => `${id}-${name}`;
 
   <div class="qq-row">
   <div class="qq-field">
-    <label class="qq-label" for={f('email')}>Email <span class="qq-req">*</span></label>
+    <label class={labelClass} for={f('email')}>Email <span class="qq-req">*</span></label>
     <input
       type="email"
       id={f('email')}
       name="email"
+      placeholder={ph('Email')}
       inputmode="email"
       autocomplete="email"
       spellcheck="false"
@@ -160,7 +183,7 @@ const f = (name: string) => `${id}-${name}`;
       without this check a short number would be refused by the server with
       a generic error and the whole enquiry lost. */}
   <div class="qq-field">
-    <label class="qq-label" for={f('phone')}>Phone</label>
+    <label class={labelClass} for={f('phone')}>Phone</label>
     <input
       type="tel"
       id={f('phone')}
@@ -172,7 +195,7 @@ const f = (name: string) => `${id}-${name}`;
           it: these pages must show exactly one telephone number, the real
           one, so a second set of digits on screen is a number a visitor
           could read as the client's. */}
-      placeholder="(XXX) XXX-XXXX"
+      placeholder={placeholderLabels ? 'Phone (optional)' : '(XXX) XXX-XXXX'}
       pattern="(?:\D*\d){7,}\D*"
       aria-describedby={f('phone-error')}
     />
@@ -186,11 +209,12 @@ const f = (name: string) => `${id}-${name}`;
       what says whether the building is in the service area. */}
   <div class="qq-row">
   <div class="qq-field">
-    <label class="qq-label" for={f('city')}>City <span class="qq-req">*</span></label>
+    <label class={labelClass} for={f('city')}>City <span class="qq-req">*</span></label>
     <input
       type="text"
       id={f('city')}
       name="city"
+      placeholder={ph('City')}
       autocomplete="address-level2"
       list={f('city-list')}
       required
@@ -206,17 +230,23 @@ const f = (name: string) => `${id}-${name}`;
       phone, and the walkthrough settles the full scope anyway. Optional, as
       the checklist was. */}
   <div class="qq-field">
-    <label class="qq-label" for={f('services')}>Service needed</label>
+    <label class={labelClass} for={f('services')}>Service needed</label>
     <select id={f('services')} name="services">
-      <option value="">Choose one</option>
+      <option value="">{placeholderLabels ? 'Service (optional)' : 'Choose one'}</option>
       {SERVICE_OPTIONS.map((service) => <option value={service}>{SERVICE_LABELS[service]}</option>)}
     </select>
   </div>
   </div>
 
   <div class="qq-field">
-    <label class="qq-label" for={f('message')}>Additional comments</label>
-    <textarea id={f('message')} name="message" rows="2" maxlength="4000"></textarea>
+    <label class={labelClass} for={f('message')}>Additional comments</label>
+    <textarea
+      id={f('message')}
+      name="message"
+      rows="2"
+      maxlength="4000"
+      placeholder={ph('Anything else we should know? (optional)')}
+    ></textarea>
   </div>
 
 
@@ -226,7 +256,7 @@ const f = (name: string) => `${id}-${name}`;
     <input type="text" id={f('hp')} name="company-website" tabindex="-1" autocomplete="off" />
   </div>
 
-  <SpamGuard eager={eagerCaptcha} />
+  <SpamGuard eager={eagerCaptcha} variant={captchaVariant} />
 
   <button class="qq-submit" type="submit">{submitLabel}</button>
 
@@ -406,6 +436,29 @@ const f = (name: string) => `${id}-${name}`;
     color: var(--ink-heading);
   }
 
+
+  /* Visually hidden, still the field's accessible name (placeholderLabels). */
+  .qq-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* An empty select shows its first option as a placeholder; grey it like
+     the others so it does not read as a chosen value. */
+  .qq-compact select:has(option[value='']:checked) {
+    color: #6b6b6b;
+  }
+
+  .qq-compact .qq-field {
+    position: relative;
+  }
 
   .qq-hint {
     display: block;
