@@ -70,7 +70,7 @@ Confirm kitchen counters, sink, appliance exteriors and any separately agreed ap
 List waste stations, the approved disposal route and the building's collection arrangements. Check whether that route remains available during the closure. Agree on vacuuming and mopping before closing, then assign upkeep for rooms used afterwards.
 
 <figure>
-<img src="/images/office-inspection-kitchen-sink.jpg" alt="Two white cups stacked on a draining board beside a stainless steel kitchen sink and chrome taps." width="1200" height="800" loading="lazy" decoding="async" />
+<img src="/images/office-inspection-kitchen-sink.jpg" alt="Two white cups beside a stainless steel kitchen sink and chrome taps." width="1200" height="800" loading="lazy" decoding="async" />
 <figcaption>Clear dishes and personal items so the crew can reach the sink and surrounding surfaces.</figcaption>
 </figure>
 
