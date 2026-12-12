@@ -28,3 +28,7 @@ Week 3: commercial cleaning quote checklist — inclusions, exclusions, supplies
 | Provider handover | https://www.evergreencleaningservice.ca/switch-office-cleaning-companies/ |
 
 Week 7 draft: `/office-cleaning-inspection-checklist/` focuses on completed work during an ongoing agreement, due dates, issue records and rechecks. Published 21 November 2026 after the owner requested deployment. The existing checklist plans tasks; the frequency guide plans visits; the handover article covers switching providers and first-week checks.
+
+## Week 8 — holiday closure guide, 12 December 2026
+
+Approved route: `https://www.evergreencleaningservice.ca/office-cleaning-during-holiday-closures/`. Covers temporary closure calendars, reduced attendance, written approvals, secure access and reopening readiness. Deployment approved by the owner on 12 December 2026. Example dates are illustrative; availability must be confirmed.
