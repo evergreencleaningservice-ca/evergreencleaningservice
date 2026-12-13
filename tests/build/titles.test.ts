@@ -182,6 +182,9 @@ describe('every built page title', () => {
       '/contact-us/': ['Contact Us: Office Cleaning in Toronto | Evergreen', 'Contact Us'],
       '/reviews/': ['Commercial Cleaning Reviews: Toronto & the GTA | Evergreen', 'Client Reviews'],
       '/green-clean-products/': ['Green Office Cleaning Products We Use in Toronto | Evergreen', 'Green Clean Products'],
+      /* 11 Dec 2026 SEO pass: the last two at 26-27 characters. */
+      '/request-a-quote/': ['Free Commercial Cleaning Quote in Toronto | Evergreen', 'Request a Quote'],
+      '/privacy/': ['Privacy Policy: Office Cleaning in Toronto | Evergreen', 'Privacy Policy'],
     };
     for (const [url, [title, h1]] of Object.entries(expected)) {
       expect(pages.find((p) => p.url === url)?.title, url).toBe(title);
