@@ -1,5 +1,7 @@
 ---
 title: "Privacy Policy"
+# The <title> only; the H1 stays "Privacy Policy".
+seoTitle: "Privacy Policy: Office Cleaning in Toronto"
 description: "How Evergreen Office Cleaning collects, uses and protects the personal information you give us through this website."
 ---
 
