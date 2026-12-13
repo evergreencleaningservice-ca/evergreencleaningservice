@@ -1,5 +1,6 @@
 ---
 title: "Privacy Policy"
+seoTitle: "Privacy Policy for Our Website and Quote Forms"
 description: "How Evergreen Office Cleaning collects, uses and protects the personal information you give us through this website."
 ---
 
