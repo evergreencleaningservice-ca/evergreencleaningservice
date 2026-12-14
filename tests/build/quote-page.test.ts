@@ -123,13 +123,13 @@ describe('the rendered form matches the contract the unit suite tests', () => {
     }
   });
 
-  it('asks four required questions', () => {
+  it('asks five required questions', () => {
     /* Since 27 Nov 2026 (client): name, business, email and city. Pinned
        rather than loosened: a field quietly becoming required is a
        conversion cost somebody should have to state out loud. */
     const required = questionRequiredCount(form());
     expect(required).toBe(REQUIRED_COUNT);
-    expect(required).toBe(4);
+    expect(required).toBe(5);
   });
 
   it.each(BANNED_FIELDS)('does not ask for %s', (name) => {
@@ -311,5 +311,22 @@ describe('spam protection is unchanged', () => {
     expect(control(form, 'company-website')).not.toBeNull();
     expect(form).toMatch(/<div class="qq-hp"[^>]*aria-hidden="true"/);
     expect(attr(control(form, 'company-website')!, 'tabindex')).toBe('-1');
+  });
+});
+
+describe('the contact page form asks for the service too (4 Dec 2026)', () => {
+  const contact = () => {
+    const html = fs.readFileSync(path.join(out, 'contact-us', 'index.html'), 'utf8');
+    return html.match(/<form\b[^>]*data-form-id="contact-form-1384"[\s\S]*?<\/form>/)?.[0] ?? '';
+  };
+
+  it('has a required "Service needed" dropdown with every service and Other', () => {
+    const form = contact();
+    const select = form.match(/<select\b[^>]*name="services"[^>]*>/)?.[0];
+    expect(select, 'no service dropdown on the contact form').toBeTruthy();
+    expect(/\brequired\b/.test(select!)).toBe(true);
+    for (const service of SERVICE_OPTIONS) expect(form).toContain(`value="${service.replace(/&/g, '&amp;')}"`);
+    /* Astro adds its style-scoping attribute after the empty value. */
+    expect(form).toMatch(/<option value(="")?[^>]*>Choose one<\/option>/);
   });
 });
