@@ -22,6 +22,7 @@
  */
 import { captcha } from '../data/site';
 import Recaptcha from './Recaptcha.astro';
+import RecaptchaV3 from './RecaptchaV3.astro';
 
 interface Props {
   /**
@@ -43,9 +44,18 @@ interface Props {
    * token would start arriving only once someone is already typing.
    */
   eager?: boolean;
+  /**
+   * 'v3' asks for invisible reCAPTCHA v3 (the landing pages). Honoured only
+   * when the provider is reCAPTCHA AND a v3 site key was given at build time;
+   * otherwise the checkbox renders, so a missing key degrades to the
+   * protection the site already had rather than to none.
+   */
+  variant?: 'checkbox' | 'v3';
 }
 
-const { eager = false } = Astro.props;
+const { eager = false, variant = 'checkbox' } = Astro.props;
+const v3Key = import.meta.env.PUBLIC_RECAPTCHA_V3_SITE_KEY as string | undefined;
+const useV3 = variant === 'v3' && captcha.provider === 'recaptcha' && !!v3Key;
 
 const turnstileKey =
   import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || captcha.turnstile.testSiteKey;
@@ -151,6 +161,8 @@ const loader = `
         </p>
       </noscript>
     </div>
+  ) : useV3 ? (
+    <RecaptchaV3 siteKey={v3Key!} />
   ) : (
     <Recaptcha />
   )

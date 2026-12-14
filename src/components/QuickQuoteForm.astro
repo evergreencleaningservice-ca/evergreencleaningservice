@@ -62,6 +62,20 @@ interface Props {
    * Google Ads make (client, 30 Oct 2026).
    */
   replyPromise?: string;
+  /**
+   * Placeholders in place of visible labels (12 Dec 2026, client — the paid
+   * landing pages only). The `<label>`s stay in the markup, visually hidden,
+   * so every field keeps its accessible name; the placeholder only takes
+   * over the visual job, and says "(optional)" where a field is.
+   */
+  placeholderLabels?: boolean;
+  /**
+   * Which reCAPTCHA this form carries. 'v3' is invisible (the landing pages
+   * ask for it); it is used only when a v3 site key was given at build time
+   * (PUBLIC_RECAPTCHA_V3_SITE_KEY), and otherwise falls back to the checkbox
+   * so the form is never left unprotected or unsubmittable. See SpamGuard.
+   */
+  captchaVariant?: 'checkbox' | 'v3';
 }
 
 const {
@@ -72,14 +86,20 @@ const {
   submitLabel = 'Get my free quote',
   eagerCaptcha = false,
   replyPromise = REPLY_PROMISE,
+  placeholderLabels = false,
+  captchaVariant = 'checkbox',
 } = Astro.props;
 const f = (name: string) => `${id}-${name}`;
+/* Visible label, or a visually hidden one with the placeholder doing the
+   visual job. */
+const labelClass = placeholderLabels ? 'qq-label qq-sr' : 'qq-label';
+const ph = (text: string) => (placeholderLabels ? text : undefined);
 
 
 ---
 
 <form
-  class="qq"
+  class:list={['qq', placeholderLabels && 'qq-compact']}
   id={id}
   method="post"
   action="#"
@@ -109,11 +129,12 @@ const f = (name: string) => `${id}-${name}`;
 
   <div class="qq-row">
   <div class="qq-field">
-    <label class="qq-label" for={f('name')}>Name <span class="qq-req">*</span></label>
+    <label class={labelClass} for={f('name')}>Name <span class="qq-req">*</span></label>
     <input
       type="text"
       id={f('name')}
       name="name"
+      placeholder={ph('Your name')}
       autocomplete="name"
       autocapitalize="words"
       required
@@ -123,13 +144,14 @@ const f = (name: string) => `${id}-${name}`;
   </div>
 
   <div class="qq-field">
-    <label class="qq-label" for={f('business-name')}>
+    <label class={labelClass} for={f('business-name')}>
       Name of Business <span class="qq-req">*</span>
     </label>
     <input
       type="text"
       id={f('business-name')}
       name="business-name"
+      placeholder={ph('Business name')}
       autocomplete="organization"
       required
       aria-describedby={f('business-name-error')}
@@ -140,11 +162,12 @@ const f = (name: string) => `${id}-${name}`;
 
   <div class="qq-row">
   <div class="qq-field">
-    <label class="qq-label" for={f('email')}>Email <span class="qq-req">*</span></label>
+    <label class={labelClass} for={f('email')}>Email <span class="qq-req">*</span></label>
     <input
       type="email"
       id={f('email')}
       name="email"
+      placeholder={ph('Email')}
       inputmode="email"
       autocomplete="email"
       spellcheck="false"
@@ -160,7 +183,7 @@ const f = (name: string) => `${id}-${name}`;
       without this check a short number would be refused by the server with
       a generic error and the whole enquiry lost. */}
   <div class="qq-field">
-    <label class="qq-label" for={f('phone')}>Phone</label>
+    <label class={labelClass} for={f('phone')}>Phone</label>
     <input
       type="tel"
       id={f('phone')}
@@ -172,7 +195,7 @@ const f = (name: string) => `${id}-${name}`;
           it: these pages must show exactly one telephone number, the real
           one, so a second set of digits on screen is a number a visitor
           could read as the client's. */}
-      placeholder="(XXX) XXX-XXXX"
+      placeholder={placeholderLabels ? 'Phone (optional)' : '(XXX) XXX-XXXX'}
       pattern="(?:\D*\d){7,}\D*"
       aria-describedby={f('phone-error')}
     />
@@ -186,11 +209,12 @@ const f = (name: string) => `${id}-${name}`;
       what says whether the building is in the service area. */}
   <div class="qq-row">
   <div class="qq-field">
-    <label class="qq-label" for={f('city')}>City <span class="qq-req">*</span></label>
+    <label class={labelClass} for={f('city')}>City <span class="qq-req">*</span></label>
     <input
       type="text"
       id={f('city')}
       name="city"
+      placeholder={ph('City')}
       autocomplete="address-level2"
       list={f('city-list')}
       required
@@ -208,9 +232,9 @@ const f = (name: string) => `${id}-${name}`;
       "Choose one" has an empty value, so it does not count as a choice;
       "Other" does, with the detail in Additional comments. */}
   <div class="qq-field">
-    <label class="qq-label" for={f('services')}>Service needed <span class="qq-req">*</span></label>
+    <label class={labelClass} for={f('services')}>Service needed <span class="qq-req">*</span></label>
     <select id={f('services')} name="services" required aria-describedby={f('services-error')}>
-      <option value="">Choose one</option>
+      <option value="">{placeholderLabels ? 'Service type' : 'Choose one'}</option>
       {SERVICE_OPTIONS.map((service) => <option value={service}>{SERVICE_LABELS[service]}</option>)}
     </select>
     <p class="qq-error" id={f('services-error')} data-qq-error="services"></p>
@@ -218,8 +242,14 @@ const f = (name: string) => `${id}-${name}`;
   </div>
 
   <div class="qq-field">
-    <label class="qq-label" for={f('message')}>Additional comments</label>
-    <textarea id={f('message')} name="message" rows="2" maxlength="4000"></textarea>
+    <label class={labelClass} for={f('message')}>Additional comments</label>
+    <textarea
+      id={f('message')}
+      name="message"
+      rows="2"
+      maxlength="4000"
+      placeholder={ph('Anything else we should know? (optional)')}
+    ></textarea>
   </div>
 
 
@@ -229,7 +259,7 @@ const f = (name: string) => `${id}-${name}`;
     <input type="text" id={f('hp')} name="company-website" tabindex="-1" autocomplete="off" />
   </div>
 
-  <SpamGuard eager={eagerCaptcha} />
+  <SpamGuard eager={eagerCaptcha} variant={captchaVariant} />
 
   <button class="qq-submit" type="submit">{submitLabel}</button>
 
@@ -410,6 +440,29 @@ const f = (name: string) => `${id}-${name}`;
   }
 
 
+  /* Visually hidden, still the field's accessible name (placeholderLabels). */
+  .qq-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* An empty select shows its first option as a placeholder; grey it like
+     the others so it does not read as a chosen value. */
+  .qq-compact select:has(option[value='']:checked) {
+    color: #6b6b6b;
+  }
+
+  .qq-compact .qq-field {
+    position: relative;
+  }
+
   .qq-hint {
     display: block;
     margin-top: 2px;
@@ -436,31 +489,13 @@ const f = (name: string) => `${id}-${name}`;
        on desktop) without out-shouting this component's scoped selectors. */
     min-height: var(--qq-input-height, 38px);
     padding: var(--qq-input-padding, 7px 10px);
-    /* FILLED, NOT OUTLINED. The field is described by its own tint rather
-       than by a rule around it, so a column of inputs reads as a stack of
-       targets instead of a stack of boxes.
-
-       #ebf2fa IS MEASURED, not chosen. Sampled from the reference design's
-       own screenshot: nine probes across all six inputs and the textarea
-       returned the identical value, so it is the fill, not an artefact of
-       one compressed pixel.
-
-       A first attempt used a neutral green-grey (#eef1ec) on the reasoning
-       that the reference's blue is its own brand colour. Side by side that
-       was wrong in the way that matters: at that lightness the field barely
-       separated from white, so the form read as a page with text on it
-       rather than as a set of boxes to fill. The blue is doing structural
-       work here, not brand work — it says "this is where you type" — and it
-       sits under Evergreen's green without competing for it. The button
-       stays green; only the boxes are the reference's.
-
-       A VISIBLE EDGE since 30 Oct 2026. The tint alone is about 1.1:1
-       against the white card, so on a phone several fields read as blank
-       bands (SEO audit; WCAG 1.4.11 asks 3:1 for an input's boundary).
+    /* WHITE FIELDS since Dec 2026, at the client's request; until then
+       they were filled light blue (#ebf2fa). The edge below is what marks
+       each box now, so it has to stay at 3:1 or better (WCAG 1.4.11):
        #7f8a99 is 3.5:1 on white. */
     border: 1px solid #7f8a99;
     border-radius: var(--radius);
-    background: #ebf2fa;
+    background: #fff;
     font-family: inherit;
     font-size: 16px; /* under 16px, iOS zooms the page on focus */
     color: var(--ink-heading);
@@ -469,16 +504,14 @@ const f = (name: string) => `${id}-${name}`;
       border-color 0.15s ease;
   }
 
-  /* The border is transparent rather than absent so focus and error states
-     have something to colour without the field changing size. */
-  .qq input[type='text']:hover,
-  .qq input[type='tel']:hover,
-  .qq input[type='email']:hover,
-  .qq select:hover,
-  .qq textarea:hover {
-    /* One step deeper than the resting fill, enough to register under a
-       cursor without becoming a second state to read. */
-    background: #e2ecf8;
+  /* :not() keeps an error field's red edge under the cursor. */
+  .qq input[type='text']:not([aria-invalid='true']):hover,
+  .qq input[type='tel']:not([aria-invalid='true']):hover,
+  .qq input[type='email']:not([aria-invalid='true']):hover,
+  .qq select:not([aria-invalid='true']):hover,
+  .qq textarea:not([aria-invalid='true']):hover {
+    /* The edge darkens under a cursor; the fill stays white. */
+    border-color: #5f6b7a;
   }
 
   /* A placeholder is a hint, never the label — every field above keeps its
@@ -491,11 +524,11 @@ const f = (name: string) => `${id}-${name}`;
        in the field.
 
        SHIPPED ONE STEP DARKER, and this is the one place the reference is
-       not copied exactly. #757575 on #ebf2fa computes to 4.08:1, under the
+       not copied exactly. #757575 on #ebf2fa computed to 4.08:1, under the
        4.5:1 WCAG AA wants for text this size; #6b6b6b is 4.72:1. The two are
        indistinguishable side by side, so the difference costs nothing and
        buys a form that is readable to someone whose eyesight is not the
-       designer's. */
+       designer's. On today's white fields #6b6b6b is 5.3:1. */
     color: #6b6b6b;
     opacity: 1; /* Firefox dims placeholders by default */
   }

@@ -30,7 +30,7 @@ vi.mock('@neondatabase/serverless', () => ({
 
 const worker = (await import('../../src/worker')).default;
 const { clearFeatures, csvCell } = await import('../../src/lib/admin/api');
-const { forgetLive } = await import('../../src/lib/admin/live-posts');
+const { forgetLive, injectList } = await import('../../src/lib/admin/live-posts');
 const { codeHash, safeReturn, seal, sessionCookie } = await import('../../src/lib/admin/session');
 
 const WWW = 'https://www.evergreencleaningservice.ca';
@@ -39,7 +39,7 @@ const SECRET = 'x'.repeat(40);
 const ADMIN = 'ethan@10xid.com';
 
 /** The files the build would hold: a shell page, an insights page, the sitemap, the 404 page. */
-const SHELL_HTML = `<!doctype html><html><head><title>EG_SHELL_TITLE | Evergreen</title><meta name="description" content="EG_SHELL_DESCRIPTION"><meta name="robots" content="noindex, nofollow"><link rel="canonical" href="https://www.evergreencleaningservice.ca/eg-live-post-shell/"><meta property="og:title" content="EG_SHELL_TITLE | Evergreen"><meta property="og:image" content="https://img.example/default-og.jpg"><meta name="twitter:image" content="https://img.example/default-og.jpg"><meta property="article:published_time" content="2000-01-01T00:00:00.000Z"><script type="application/ld+json">{"@type":"ProfessionalService"}</script><script type="application/ld+json">{"@type":"BlogPosting","@id":"https://www.evergreencleaningservice.ca/eg-live-post-shell/#article","headline":"EG_SHELL_TITLE"}</script><script type="application/ld+json">{"@type":"BreadcrumbList","itemListElement":[{"name":"EG_SHELL_TITLE"}]}</script></head><body><h1 class="entry-title" data-astro-cid-x1>EG_SHELL_TITLE</h1><p class="post-date" data-astro-cid-x1>Published <time datetime="2000-01-01" data-astro-cid-x1>January 1, 2000</time> by Evergreen Office Cleaning</p><article class="entry-content" data-astro-cid-x1>EG_SHELL_BODY</article><section data-post-slug="eg-live-post-shell"></section></body></html>`;
+const SHELL_HTML = `<!doctype html><html><head><title>EG_SHELL_TITLE | Evergreen</title><meta name="description" content="EG_SHELL_DESCRIPTION"><meta name="robots" content="noindex, nofollow"><link rel="canonical" href="https://www.evergreencleaningservice.ca/eg-live-post-shell/"><meta property="og:title" content="EG_SHELL_TITLE | Evergreen"><meta property="og:image" content="https://img.example/default-og.jpg"><meta name="twitter:image" content="https://img.example/default-og.jpg"><meta property="article:published_time" content="2000-01-01T00:00:00.000Z"><script type="application/ld+json">{"@type":"ProfessionalService"}</script><script type="application/ld+json">{"@type":"BlogPosting","@id":"https://www.evergreencleaningservice.ca/eg-live-post-shell/#article","headline":"EG_SHELL_TITLE"}</script><script type="application/ld+json">{"@type":"BreadcrumbList","itemListElement":[{"name":"EG_SHELL_TITLE"}]}</script></head><body><h1 class="entry-title" data-astro-cid-x1>EG_SHELL_TITLE</h1><p class="post-date" data-astro-cid-x1><time datetime="2000-01-01" data-astro-cid-x1>January 1, 2000</time> by Evergreen Office Cleaning</p><article class="entry-content" data-astro-cid-x1>EG_SHELL_BODY</article><section data-post-slug="eg-live-post-shell"></section></body></html>`;
 const INSIGHTS_HTML = `<div class="post-list is-flush" data-astro-cid-oxe><article class="list-article" data-astro-cid-oxe><h2>Old post</h2></article></div>`;
 
 const assetCalls: string[] = [];
@@ -645,5 +645,31 @@ describe('posts published from the admin, on the site', () => {
     };
     expect(await (await site('/insights/')).text()).toBe(INSIGHTS_HTML);
     expect((await site('/clean-teeth/')).status).toBe(404);
+  });
+});
+
+describe('publication dates on mixed blog listings', () => {
+  const post = (slug: string, at: string) => ({
+    slug, title: slug, excerpt: 'A post', image: null, image_alt: null, published_at: at,
+  });
+  const html = '<div class="post-list"><article class="list-article" data-published-at="2026-11-20T00:00:00.000Z" data-astro-cid-test><time datetime="2026-11-20">November 20, 2026</time><a href="/static/" rel="bookmark">Static</a></article></div>';
+
+  it('merges unsorted admin entries with static entries newest first', () => {
+    const result = injectList(html, [
+      post('older', '2026-11-01T00:00:00.000Z'),
+      post('newer', '2026-12-01T00:00:00.000Z'),
+    ]);
+    const positions = ['/newer/', '/static/', '/older/'].map((href) => result.indexOf(href));
+    expect(positions.every((position) => position >= 0)).toBe(true);
+    expect(positions).toEqual([...positions].sort((a, b) => a - b));
+    expect(result).toContain('datetime="2026-12-01"');
+    expect(result).toContain('>December 1, 2026</time>');
+    expect(result).not.toContain('Published <time');
+    expect(result).toContain('data-astro-cid-test');
+  });
+
+  it('keeps a static entry once if its slug also exists in the admin', () => {
+    const result = injectList(html, [post('static', '2026-11-20T00:00:00.000Z')]);
+    expect(result.match(/rel="bookmark"/g)).toHaveLength(1);
   });
 });

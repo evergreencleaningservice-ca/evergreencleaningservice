@@ -19,6 +19,7 @@
 import { images, nap, site } from '../data/site';
 import { organizationRefGraph } from '../lib/schema';
 import GoogleTagManager from '../components/GoogleTagManager.astro';
+import GoogleAdsTag from '../components/GoogleAdsTag.astro';
 import Attribution from '../components/Attribution.astro';
 import PhoneTracking from '../components/PhoneTracking.astro';
 import '../styles/global.css';
@@ -55,6 +56,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url).href;
     {/* As high in the head as possible, per Google's install instructions —
         only the two metas the browser needs before anything else precede it. */}
     <GoogleTagManager />
+    <GoogleAdsTag />
+    {/* Page-specific head tags, after the Ads tag that defines gtag: the
+        thank-you page's conversion event snippet. */}
+    <slot name="head" />
     <title>{title}</title>
     <meta name="description" content={description} />
     {/* A bare /favicon.ico request is made by every browser whether or not
@@ -143,7 +148,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url).href;
             {callNote && <p class="lp-call-note">{callNote}</p>}
           </div>
           {quoteAnchor && (
-            <a class="lp-header-quote" href={`#${quoteAnchor}`} data-quote-cta data-cta-location="paid_header">Free quote</a>
+            <a class="lp-header-quote" href={`#${quoteAnchor}`} data-quote-cta data-cta-location="paid_header">Get a quote</a>
           )}
         </div>
       </div>

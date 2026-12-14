@@ -108,8 +108,9 @@ const serviceLinks = [
   }
 
   /* search */
-  /* Measured on the original: a 43px row, the field on #f2f2f2 with no border
-     or radius, the button brand green with a 2px radius and 15px/23px padding. */
+  /* Measured on the original: a 43px row, the button brand green with a 2px
+     radius and 15px/23px padding. The field was grey #f2f2f2 with no border;
+     since Dec 2026 it is white with the #7f8a99 edge every form field uses. */
   .search-form {
     display: flex;
   }
@@ -118,10 +119,11 @@ const serviceLinks = [
     flex: 1 1 auto;
     min-width: 0;
     height: 43px;
-    border: 0;
+    border: 1px solid #7f8a99;
+    border-right: 0;
     border-radius: 0;
     padding: 10px 15px;
-    background: #f2f2f2;
+    background: #fff;
     font: inherit;
     font-size: 15px;
     color: inherit;

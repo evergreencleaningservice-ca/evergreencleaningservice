@@ -68,7 +68,9 @@ import LpAreas from '../../components/lp/LpAreas.astro';
 import LpFinalCta from '../../components/lp/LpFinalCta.astro';
 import LpSticky from '../../components/lp/LpSticky.astro';
 import LpFormNote from '../../components/lp/LpFormNote.astro';
-import { FINE_PRINT, REPLY_PROMISE } from '../../data/landing';
+import LpFaq from '../../components/lp/LpFaq.astro';
+import LpPhotoBand from '../../components/lp/LpPhotoBand.astro';
+import { FINE_PRINT, REPLY_PROMISE, LP_FAQS } from '../../data/landing';
 import { pageTitle } from '../../lib/title';
 
 /** The DOM id and anchor target — unchanged, so `#lpq-form` still resolves. */
@@ -110,10 +112,12 @@ const EYEBROW = 'Commercial cleaning — Toronto & the GTA';
     <QuickQuoteForm
       id={FORM_ANCHOR}
       formId={FORM_ID}
-      heading="Get your free custom quote"
-      submitLabel="Request my free quote"
+      heading="Tell us about your space"
+      submitLabel="Get my quote"
       replyPromise={REPLY_PROMISE}
       eagerCaptcha
+      placeholderLabels
+      captchaVariant="v3"
     />
     <LpFormNote />
   </LpHero>
@@ -124,7 +128,9 @@ const EYEBROW = 'Commercial cleaning — Toronto & the GTA';
     note="Recurring janitorial contracts and one-off specialty work, scheduled around your business."
   />
   <LpReviews heading="What GTA facility managers say" names={REVIEWERS} />
+  <LpPhotoBand />
   <LpBenefits heading="What the quote covers" />
+  <LpFaq faqs={LP_FAQS} />
   <LpAreas />
   <LpFinalCta quoteAnchor={FORM_ANCHOR} heading="Get your quote" />
 

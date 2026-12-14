@@ -133,3 +133,44 @@ export const EMERGENCY_NOTE = {
 export const FINE_PRINT =
   'First month free applies to new clients on a signed monthly or recurring cleaning contract. ' +
   "Starting rate of $30/hr varies by scope. Cancellation requires 30 days' notice.";
+
+/**
+ * The questions on the two original paid pages (12 Dec 2026, client: "include
+ * relevant FAQs"). Visible, and in FAQPage JSON-LD through `LpFaq`.
+ *
+ * NOTHING HERE IS A NEW CLAIM. Each answer restates something the site or
+ * the Google Ads copy already says: the homepage FAQ (src/data/home-faq.ts)
+ * for price, hours, insurance and scope; the offer and its fine print above
+ * for the contract terms; REPLY_PROMISE for the reply. Plain text only, so
+ * the page and the schema cannot diverge.
+ */
+export const LP_FAQS: { q: string; a: string }[] = [
+  {
+    q: 'How is the price worked out?',
+    a: 'After a free on-site walkthrough. The size and layout of the space, how often it is cleaned, the number of washrooms, the floor types and the hours the work must happen in all change it. Rates start from $30/hr, supplies and equipment included, and vary by scope.',
+  },
+  {
+    q: 'What happens after I send the form?',
+    a: `We reply ${REPLY_PROMISE}, arrange a walkthrough at a time that suits you, and send a written proposal with the task list and how often each task is done. There is no obligation to go ahead.`,
+  },
+  {
+    q: 'Do you clean after hours?',
+    a: 'Yes. Cleaning is normally done in the evening or overnight after your staff leave, or at weekends, so nobody has to work around the crew.',
+  },
+  {
+    q: 'Are your cleaners insured and screened?',
+    a: 'Yes. The business is bonded and covered by liability insurance and WSIB Ontario, and our cleaning staff undergo background screening.',
+  },
+  {
+    q: 'Am I locked into a long contract?',
+    a: "No. A recurring contract can be cancelled with 30 days' notice. New clients on a signed monthly or recurring contract get the first month free.",
+  },
+  {
+    q: 'What does a regular clean include?',
+    a: 'Trash and recycling emptied, carpets vacuumed and hard floors swept and mopped, desks and common surfaces wiped, touch points disinfected, washrooms cleaned and sanitized, and kitchens and break rooms cleaned. The exact list is set out in your proposal.',
+  },
+  {
+    q: 'Which areas do you serve?',
+    a: `${SERVICE_AREA_LINE}`,
+  },
+];
