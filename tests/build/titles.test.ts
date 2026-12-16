@@ -173,7 +173,7 @@ describe('every built page title', () => {
     expect(problems).toEqual([]);
   });
 
-  it('names the service and Toronto on the four utility pages, and keeps their H1s', () => {
+  it('gives the utility pages descriptive titles, and keeps their H1s', () => {
     /* 13 Nov 2026 (comparison with impact.ca): "About Us | Evergreen" and
        its three siblings said nothing a searcher looks for. Each now has a
        seoTitle in src/content/pages; the visible H1 is unchanged. */
@@ -182,6 +182,9 @@ describe('every built page title', () => {
       '/contact-us/': ['Contact Us: Office Cleaning in Toronto | Evergreen', 'Contact Us'],
       '/reviews/': ['Commercial Cleaning Reviews: Toronto & the GTA | Evergreen', 'Client Reviews'],
       '/green-clean-products/': ['Green Office Cleaning Products We Use in Toronto | Evergreen', 'Green Clean Products'],
+      /* 16 Dec 2026: both titles were under 30 characters. */
+      '/request-a-quote/': ['Request a Commercial Cleaning Quote in Toronto | Evergreen', 'Request a Quote'],
+      '/privacy/': ['Privacy Policy: How We Handle Your Information | Evergreen', 'Privacy Policy'],
     };
     for (const [url, [title, h1]] of Object.entries(expected)) {
       expect(pages.find((p) => p.url === url)?.title, url).toBe(title);
