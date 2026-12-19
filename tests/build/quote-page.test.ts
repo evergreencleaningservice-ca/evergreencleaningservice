@@ -232,6 +232,14 @@ describe('the page around the form', () => {
     expect(quote).toMatch(/<h1[^>]*>Request a Quote<\/h1>/i);
   });
 
+  it('says what the quote is for, and where, in the <title>', () => {
+    /* SEO pass 19 Dec 2026: "Request a Quote | Evergreen" (27 characters)
+       named neither the service nor the city. The H1 keeps the short form. */
+    expect(quote).toMatch(
+      /<title>Request a Commercial Cleaning Quote in Toronto \| Evergreen<\/title>/,
+    );
+  });
+
   it('keeps the complete site navigation', () => {
     /* Phase 10 is where minimal-navigation paid pages happen. This is an
        organic page and a visitor may have arrived mid-thought, so the claim
