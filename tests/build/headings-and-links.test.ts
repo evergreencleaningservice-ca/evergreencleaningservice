@@ -364,7 +364,11 @@ describe('the rest of the page is untouched', () => {
       const html = read(page);
       expect(html).toMatch(/<title>.+?<\/title>/s);
       expect(html).toMatch(/<meta name="description" content=".+?"/s);
-      expect(html).toMatch(/<link rel="canonical"/);
+      /* The 404 page is served at every unknown path (not_found_handling:
+         404-page), so it carries no canonical: one built from its own path
+         named /404/ as the canonical of every missing URL (20 Dec 2026). */
+      if (/(^|[\\/])404\.html$/.test(page)) expect(html).not.toMatch(/<link rel="canonical"/);
+      else expect(html).toMatch(/<link rel="canonical"/);
       expect(html).toMatch(/application\/ld\+json/);
     }
   });
