@@ -1,5 +1,8 @@
 ---
 title: "Privacy Policy"
+# The <title> only; the H1 stays "Privacy Policy" (20 Dec 2026: "Privacy Policy | Evergreen"
+# was 26 characters).
+seoTitle: "Privacy Policy: How We Handle Your Information"
 description: "How Evergreen Office Cleaning collects, uses and protects the personal information you give us through this website."
 ---
 
