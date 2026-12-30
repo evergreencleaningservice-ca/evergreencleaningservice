@@ -41,6 +41,6 @@ Consider asking your employees to be putting their fresh food at the back of the
 
 If you are concerned about the state of your office refrigerator, it is time to call in the professionals.
 
-At [Evergreen Office Cleaning](/about-us/), we offer quality janitorial services, including [break room cleaning](/ask-the-office-cleaners-cleaning-break-rooms/), and we are prepared to take care of all your commercial cleaning needs. [Contact us](/contact-us/) today!
+When you [request an office cleaning quote](/request-a-quote/), tell [Evergreen Office Cleaning](/about-us/) who clears out food and how often the fridge interior needs attention. We can record those responsibilities alongside the other [break room cleaning tasks](/ask-the-office-cleaners-cleaning-break-rooms/).
 
 If you want the fridge on a cleaning schedule, ask for it to be written into the scope of Evergreen's [office cleaning](/office-cleaning/) service.

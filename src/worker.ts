@@ -2,7 +2,7 @@ import { neon } from '@neondatabase/serverless';
 import { captcha } from './data/site';
 import { isHoneypotHit, leadProblems, normalizeLead, str } from './lib/lead-fields';
 import { normalizeSubmission, submissionProblems } from './lib/submission-fields';
-import { notificationPayload, notifyRecipientFor } from './lib/notification';
+import { notificationPayload, notifyCcFor, notifyRecipientFor } from './lib/notification';
 import { allowedCaptchaHostnames, isProductionHost, isPublishedTestSecret } from './lib/captcha-hosts';
 import { databaseSecretFor, databaseUrlFor } from './lib/database-url';
 import { parsePosts, syncPosts, type Sql } from './lib/posts-sync';
@@ -60,6 +60,12 @@ export interface Env extends AdminEnv {
    *   wrangler secret put STAGING_LEAD_NOTIFY_TO
    */
   STAGING_LEAD_NOTIFY_TO?: string;
+  /**
+   * Optional. Copied (CC) on every production lead email; see `notifyCcFor`
+   * in `lib/notification.ts`.
+   *   wrangler secret put LEAD_NOTIFY_CC
+   */
+  LEAD_NOTIFY_CC?: string;
   LEAD_NOTIFY_FROM?: string;
   /**
    * The captcha secret, paired with whatever `captcha.provider` renders:
@@ -72,6 +78,12 @@ export interface Env extends AdminEnv {
    */
   TURNSTILE_SECRET?: string;
   RECAPTCHA_SECRET?: string;
+  /**
+   * Invisible reCAPTCHA v3, used by the paid landing pages when they were
+   * built with PUBLIC_RECAPTCHA_V3_SITE_KEY (see `captcha.recaptcha.v3`).
+   *   wrangler secret put RECAPTCHA_V3_SECRET
+   */
+  RECAPTCHA_V3_SECRET?: string;
 }
 
 type LeadBody = Record<string, unknown>;
@@ -148,7 +160,7 @@ async function notify(env: Env, lead: Record<string, string>, host: string) {
      required an email on every lead. The short quote form takes a phone
      number instead, so an empty `reply_to` would now be sent — and a lead
      whose notification Resend refuses is a lead nobody is told about. */
-  const payload = notificationPayload(lead, env.LEAD_NOTIFY_FROM!, to);
+  const payload = notificationPayload(lead, env.LEAD_NOTIFY_FROM!, to, new Date(), notifyCcFor(host, env));
 
   try {
     const res = await fetch('https://api.resend.com/emails', {
@@ -192,6 +204,9 @@ interface CaptchaResult {
   ok: boolean;
   reason: string;
   hostname: string;
+  /** reCAPTCHA v3 only: 0.0 (bot) to 1.0 (person), and the page's action. */
+  score?: number;
+  action?: string;
 }
 
 async function verifyCaptcha(
@@ -214,12 +229,20 @@ async function verifyCaptcha(
       success?: boolean;
       hostname?: string;
       'error-codes'?: string[];
+      score?: number;
+      action?: string;
     }>();
     const hostname = typeof body.hostname === 'string' ? body.hostname : '';
     if (!body.success) {
       return { ok: false, reason: (body['error-codes'] ?? ['unknown']).join(','), hostname };
     }
-    return { ok: true, reason: '', hostname };
+    return {
+      ok: true,
+      reason: '',
+      hostname,
+      ...(typeof body.score === 'number' ? { score: body.score } : {}),
+      ...(typeof body.action === 'string' ? { action: body.action } : {}),
+    };
   } catch (err) {
     /* Provider unreachable. Reject rather than fail open: an outage that turns
        the captcha off is exactly when the form gets hammered. */
@@ -245,8 +268,12 @@ async function captchaGuard(
   label: string
 ): Promise<Response | null> {
   const turnstile = captcha.provider === 'turnstile';
-  const secret = turnstile ? env.TURNSTILE_SECRET : env.RECAPTCHA_SECRET;
-  const secretName = turnstile ? 'TURNSTILE_SECRET' : 'RECAPTCHA_SECRET';
+  /* The landing pages' invisible v3 says so in the body. A v2 token sent as
+     'v3' (or the reverse) fails siteverify against the other key, so the
+     flag chooses the secret and buys nothing on its own. */
+  const v3 = !turnstile && body.captchaVersion === 'v3';
+  const secret = turnstile ? env.TURNSTILE_SECRET : v3 ? env.RECAPTCHA_V3_SECRET : env.RECAPTCHA_SECRET;
+  const secretName = turnstile ? 'TURNSTILE_SECRET' : v3 ? 'RECAPTCHA_V3_SECRET' : 'RECAPTCHA_SECRET';
 
   if (!secret) {
     console.error(`${label}: no ${secretName}; refusing to accept unverified submissions`);
@@ -278,6 +305,20 @@ async function captchaGuard(
   if (!result.ok) {
     console.warn(`${label}: captcha rejected —`, result.reason);
     return json({ error: 'captcha failed' }, 403);
+  }
+
+  /* v3 passes every real token; the verdict is the score, and the action
+     must be the one the landing page asks for, so a token minted for some
+     other action on a page carrying the same key cannot be replayed here. */
+  if (v3) {
+    const { action, minScore } = captcha.recaptcha.v3;
+    if (result.action !== action || typeof result.score !== 'number' || result.score < minScore) {
+      console.warn(
+        `${label}: recaptcha v3 refused —`,
+        JSON.stringify({ score: result.score ?? null, action: result.action ?? null, minScore })
+      );
+      return json({ error: 'captcha failed' }, 403);
+    }
   }
 
   /* The token is real. That is not the same as the token being ours.

@@ -296,8 +296,18 @@ describe('the legacy redirect map', () => {
         (r) => r.from
       )
     );
+    /* The index.html spelling of every built page (SEO check, 20 Nov 2026),
+       counted apart like the slash-less one. */
+    const indexHtml = redirects.filter((r) => r.from.endsWith('/index.html') && r.from === `${r.to}index.html`);
     const legacy = redirects.filter(
-      (r) => r.to !== `${r.from}/` && r.from !== '/sitemap-0.xml' && !consolidation.has(r.from)
+      (r) =>
+        r.to !== `${r.from}/` &&
+        r.from !== '/sitemap-0.xml' &&
+        !consolidation.has(r.from) &&
+        !indexHtml.includes(r) &&
+        /* The review shortcut (27 Nov 2026) is a pointer out, not a legacy
+           address, and is asserted in redirect-variants.test.ts. */
+        !r.to.startsWith('https://search.google.com/')
     );
     /* 171 until the URL move of 13 Nov 2026 (owner decision): +26 for the
        13 old /services/ and /industries/ addresses in both spellings, -10
@@ -307,6 +317,9 @@ describe('the legacy redirect map', () => {
     expect(redirects.some((r) => r.from === '/sitemap-0.xml' && r.to === '/sitemap-pages-0.xml')).toBe(true);
     for (const page of ['/about-us', '/insights', '/office-cleaning', '/locations/mississauga']) {
       expect(pageSlash.some((r) => r.from === page), page).toBe(true);
+    }
+    for (const page of ['/', '/about-us/', '/office-cleaning/', '/locations/mississauga/']) {
+      expect(indexHtml.some((r) => r.to === page), page).toBe(true);
     }
     expect(redirects.some((r) => r.from === '/tag/*')).toBe(false);
     expect(redirects.some((r) => r.from === '/tag/markup/')).toBe(true);
@@ -363,12 +376,12 @@ describe('the rest of the page is untouched', () => {
      merged or retired, one seasonal checklist added (H7). */
   // 60 since 6 Nov 2026: 57, plus the office cleaning checklist guide and
   // four location pages, less the two posts merged into other posts.
-  it('all 65 sitemap URLs were built', () => {
+  it('all 67 sitemap URLs were built, including the Week 8 guide', () => {
     const locs = (xml: string) => [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
     const urls = locs(read('sitemap-index.xml')).flatMap((child) =>
       locs(read(path.basename(new URL(child).pathname)))
     );
-    expect(urls).toHaveLength(65);
+    expect(urls).toHaveLength(67);
     const missing = urls.filter((u) => !exists(new URL(u).pathname));
     expect(missing).toEqual([]);
   });
@@ -496,9 +509,10 @@ describe('the audit fixes of 30 Oct 2026', () => {
       .map((m) => JSON.parse(m[1]))
       .flatMap((d) => d['@graph'] ?? [d]);
 
-  it('types the business as a real schema.org LocalBusiness subtype, with no guessed price range', () => {
+  it('types the business as a LocalBusiness, with no guessed price range', () => {
     const org = graphOf(read('index.html')).find((n) => String(n['@id']).endsWith('/#organization'));
-    expect(org['@type']).toBe('ProfessionalService');
+    expect(org['@type']).toBe('LocalBusiness');
+    expect(org.alternateName).toEqual(['Evergreen Cleaning Service']);
     expect(org).not.toHaveProperty('priceRange');
   });
 

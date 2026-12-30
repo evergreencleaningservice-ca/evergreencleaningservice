@@ -12,7 +12,7 @@ import { describe, expect, it } from 'vitest';
 import { reviews } from '../src/data/reviews';
 
 const repo = path.resolve(import.meta.dirname, '..');
-const src = fs.readFileSync(path.join(repo, 'src/content/services/janitorial-services.md'), 'utf8');
+const src = fs.readFileSync(path.join(repo, 'src/content/services/janitorial-services.md'), 'utf8').replace(/\r\n/g, '\n');
 const [, front, body] = src.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/)!;
 const field = (name: string) => front.match(new RegExp(`^${name}: "([^"]*)"`, 'm'))?.[1] ?? '';
 const h2s = [...body.matchAll(/^## (.+)$/gm)].map((h) => h[1].trim());
@@ -38,19 +38,19 @@ describe('body headings are questions (geo N9)', () => {
 describe('products are named the way the office and commercial pages name them (geo N9)', () => {
   const products = sectionAfter('Which cleaning products does Evergreen use?');
 
-  it('names the line and its certification', () => {
-    expect(products).toMatch(/^\s*Evergreen Office Cleaning uses Armstrong Manufacturing's ProSeries Green line/);
-    expect(products).toContain('third-party certified to UL Environment (ECOLOGO) standards, fragrance-free and free of VOCs');
+  it('names the product line and links to the product checklist', () => {
+    expect(products).toContain('ProSeries Green');
     expect(products).toContain('](/green-clean-products/)');
-    expect(products).not.toMatch(/an approved line/);
   });
 
-  it('says nothing about the products that the commercial page does not', () => {
-    const commercial = fs.readFileSync(path.join(repo, 'src/content/services/commercial-cleaning.md'), 'utf8');
-    expect(commercial).toContain(
-      "Armstrong Manufacturing's ProSeries Green line on its commercial contracts: products third-party certified to UL Environment (ECOLOGO) standards, fragrance-free and free of VOCs",
-    );
-  });
+  it.each(['janitorial-services', 'commercial-cleaning', 'office-cleaning'])(
+    'avoids blanket product claims on %s',
+    (slug) => {
+      const copy = fs.readFileSync(path.join(repo, `src/content/services/${slug}.md`), 'utf8');
+      expect(copy).toContain('ProSeries Green');
+      expect(copy).not.toMatch(/third-party certified to UL Environment|fragrance-free and free of VOCs|do not leave residue in the air/i);
+    },
+  );
 });
 
 describe('the opener is short and loses no fact (geo N9)', () => {

@@ -98,7 +98,7 @@ describe('the team page, with people supplied (fictional fixture)', () => {
     const persons = graph.filter((n) => n['@type'] === 'Person');
     expect(persons).toEqual(FIXTURE.map(personNode));
     const org = (organizationGraph({ people: FIXTURE, credentials: [], memberships: [] })['@graph'] as Node[]).find(
-      (n) => n['@type'] === 'ProfessionalService',
+      (n) => n['@type'] === 'LocalBusiness',
     )!;
     expect(persons.map((p) => p['@id'])).toEqual([org.founder[0]['@id'], org.employee[0]['@id']]);
     expect(persons[0]['@id']).toBe(`${site.url}/team/#person-test-founder`);

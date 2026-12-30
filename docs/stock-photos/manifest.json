@@ -1,8 +1,8 @@
 {
   "date": "2026-10-30",
   "sourceCommit": "db4f464",
-  "distinctPhotos": 89,
-  "licensedPhotos": 89,
+  "distinctPhotos": 90,
+  "licensedPhotos": 90,
   "pendingPhotos": 0,
   "productionChanged": false,
   "photos": [
@@ -1407,6 +1407,17 @@
       "provider": "Magnific",
       "sourceTitle": "Vacuum cleaner in renovating dusty room Professional cleaning up after renovation concept Building vacuum and dirty unfinished room after house construction",
       "downloadedDate": "2026-10-30"
+    },
+    {
+      "asset": "holiday-closure-empty-office",
+      "stockId": "7621152",
+      "stockUrl": "https://www.magnific.com/free-photo/modern-office-space-interior_7621152.htm",
+      "alt": "Empty office with grouped desks, computer monitors, black chairs and a carpeted floor.",
+      "cropNote": "16:9 guide hero, no faces; generic property",
+      "licensed": true,
+      "provider": "Magnific",
+      "sourceTitle": "Modern Office Space Interior",
+      "downloadedDate": "2026-12-12"
     }
   ],
   "preparedAgainstCommit": "1379effb6747417789021660e585ccba397a060d",

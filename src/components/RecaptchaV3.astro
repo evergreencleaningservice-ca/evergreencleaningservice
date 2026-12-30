@@ -1,0 +1,128 @@
+---
+/**
+ * Invisible reCAPTCHA v3 (12 Dec 2026, client: the paid landing pages lose
+ * the "I'm not a robot" checkbox).
+ *
+ * Nothing to tick. Google scores the visit in the background and returns a
+ * token, which this component keeps in a hidden `g-recaptcha-hidden` input —
+ * the same field name the checkbox uses, so `captchaToken()` in
+ * lead-submit.ts reads it without a second code path. `data-captcha-version`
+ * tells the pipeline to send `captchaVersion: 'v3'`, so the Worker verifies
+ * it against RECAPTCHA_V3_SECRET and checks the score and action.
+ *
+ * NOT `required`. The checkbox's field is required so that an unticked box
+ * blocks the submit; here there is nothing for the visitor to do, and the
+ * submit pipeline already waits up to six seconds for a token before posting.
+ * If none ever arrives (a blocker stopped api.js), the Worker answers 403 and
+ * the form's error summary offers the email address and phone number.
+ *
+ * LOADED ON INTENT, like the checkbox: the first focus, press or keystroke in
+ * the form loads api.js, so a paid click that only reads the page pays
+ * nothing for it. A token is good for two minutes, so it is refreshed every
+ * 90 seconds while the page is open, and again after a 403.
+ *
+ * THE BADGE IS HIDDEN AND THE DISCLOSURE IS TEXT. Google allows hiding the
+ * floating badge only if the form says it is protected by reCAPTCHA and links
+ * Google's privacy policy and terms; the line below does that. The badge
+ * would otherwise sit under the phone's sticky call bar.
+ */
+import { captcha } from '../data/site';
+
+interface Props {
+  siteKey: string;
+}
+const { siteKey } = Astro.props;
+const action = captcha.recaptcha.v3.action;
+
+const loader = `
+(function () {
+  if (window.__wpfRecaptchaV3) return;
+  window.__wpfRecaptchaV3 = true;
+  var KEY = ${JSON.stringify(siteKey)};
+  var ACTION = ${JSON.stringify(action)};
+  var REFRESH_MS = 90000;
+  var injected = false;
+
+  function fields() {
+    return document.querySelectorAll('input[data-captcha-version="v3"]');
+  }
+  function write(value) {
+    fields().forEach(function (el) { el.value = value; });
+  }
+  function fetchToken() {
+    var g = window.grecaptcha;
+    if (!g || !g.ready) return;
+    g.ready(function () {
+      try {
+        g.execute(KEY, { action: ACTION }).then(write, function () { write(''); });
+      } catch (err) {
+        if (window.console) console.warn('recaptcha v3: execute failed —', err);
+      }
+    });
+  }
+  function inject() {
+    if (injected) return;
+    injected = true;
+    var s = document.createElement('script');
+    s.src = 'https://www.google.com/recaptcha/api.js?render=' + encodeURIComponent(KEY);
+    s.async = true;
+    s.onload = function () {
+      fetchToken();
+      setInterval(fetchToken, REFRESH_MS);
+    };
+    document.head.appendChild(s);
+  }
+  /* After a refused submission: the old token is spent, so clear it (the
+     pipeline then waits for the new one) and ask for another. */
+  window.wpfRecaptchaV3Refresh = function () {
+    write('');
+    fetchToken();
+  };
+
+  function arm() {
+    fields().forEach(function (el) {
+      var form = el.closest('form');
+      if (!form) return;
+      form.addEventListener('focusin', inject, { once: true });
+      form.addEventListener('pointerdown', inject, { once: true });
+      form.addEventListener('input', inject, { once: true });
+    });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', arm, { once: true });
+  } else {
+    arm();
+  }
+})();
+`.trim();
+---
+
+<input type="hidden" name="g-recaptcha-hidden" data-captcha-version="v3" value="" />
+<p class="wpf-recaptcha-v3-note">
+  Protected by reCAPTCHA: Google's
+  <a href="https://policies.google.com/privacy" rel="noopener" target="_blank">Privacy Policy</a>
+  and
+  <a href="https://policies.google.com/terms" rel="noopener" target="_blank">Terms of Service</a>
+  apply.
+</p>
+<script is:inline set:html={loader} />
+
+<style is:global>
+  .grecaptcha-badge {
+    visibility: hidden;
+  }
+</style>
+
+<style>
+  .wpf-recaptcha-v3-note {
+    margin: 0 0 10px;
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--ink);
+  }
+
+  .wpf-recaptcha-v3-note a {
+    color: inherit;
+    text-decoration: underline;
+  }
+</style>

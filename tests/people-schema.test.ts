@@ -17,7 +17,7 @@ import { articleSchema, organizationGraph, personNode } from '../src/lib/schema'
 import { site } from '../src/data/site';
 
 type Node = Record<string, any>;
-const orgOf = (g: Node) => g['@graph'].find((n: Node) => n['@type'] === 'ProfessionalService') as Node;
+const orgOf = (g: Node) => g['@graph'].find((n: Node) => n['@type'] === 'LocalBusiness') as Node;
 
 const FIXTURE: Person[] = [
   {

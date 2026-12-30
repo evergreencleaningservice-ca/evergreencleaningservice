@@ -24,6 +24,7 @@ import { GTM_FALLBACK_MS, gtmLoaderScript } from '../src/lib/gtm-loader';
 import { PRODUCTION_HOSTS, site } from '../src/data/site';
 
 const GTM_SRC = `https://www.googletagmanager.com/gtm.js?id=${site.gtmId}`;
+const GTAG_SRC = `https://www.googletagmanager.com/gtag/js?id=${site.googleAdsId}`;
 const PROD = 'https://www.evergreencleaningservice.ca';
 const STAGING = 'https://stage.evergreencleaningservice.ca';
 
@@ -34,6 +35,7 @@ interface Run {
   /** Timers the loader set, so a test can fire them on cue. */
   timers: Array<{ ms: number; fn: () => void }>;
   gtmScripts: () => number;
+  gtagScripts: () => number;
   dataLayer: () => Array<Record<string, unknown>>;
 }
 
@@ -47,7 +49,14 @@ afterEach(async () => {
 
 function run(
   url: string,
-  opts: { cookie?: string; readyState?: 'loading' | 'complete'; hero?: boolean; lcp?: boolean } = {},
+  opts: {
+    cookie?: string;
+    readyState?: 'loading' | 'complete';
+    hero?: boolean;
+    lcp?: boolean;
+    ads?: string;
+    gtagInHead?: boolean;
+  } = {},
 ): Run {
   const win = new Window({
     url,
@@ -61,7 +70,9 @@ function run(
   const doc = win.document;
   /* The real page has the loader's own inline <script> in the head; gtm.js is
      inserted before the first script element, so one must exist. */
-  doc.head.innerHTML = '<script id="gtm-inline"></script>';
+  doc.head.innerHTML =
+    '<script id="gtm-inline"></script>' +
+    (opts.gtagInHead ? `<script async src="${GTAG_SRC}"></script>` : '');
   doc.body.innerHTML =
     (opts.hero ? '<img id="hero" fetchpriority="high" src="/images/hero.jpg" alt="">' : '') +
     '<a id="tel" href="tel:+14168034880">(416) 803-4880</a><p id="text">Text</p>';
@@ -108,7 +119,7 @@ function run(
     (win as unknown as { PerformanceObserver: unknown }).PerformanceObserver = FakeObserver;
   }
 
-  const script = gtmLoaderScript(site.gtmId, site.analyticsHosts, PRODUCTION_HOSTS);
+  const script = gtmLoaderScript(site.gtmId, site.analyticsHosts, PRODUCTION_HOSTS, opts.ads ?? '');
   // eslint-disable-next-line no-new-func
   new Function('window', 'document', script)(win, doc);
 
@@ -118,6 +129,8 @@ function run(
     reportLcp: (element: Element) => report?.(element),
     gtmScripts: () =>
       Array.from(doc.querySelectorAll('script')).filter((s) => s.getAttribute('src') === GTM_SRC).length,
+    gtagScripts: () =>
+      Array.from(doc.querySelectorAll('script')).filter((s) => s.getAttribute('src') === GTAG_SRC).length,
     dataLayer: () => (win as unknown as { dataLayer?: Array<Record<string, unknown>> }).dataLayer ?? [],
   };
 }
@@ -348,6 +361,41 @@ describe('hostname guard comes first', () => {
     r.win.dispatchEvent(new r.win.Event('load'));
     expect(r.gtmScripts()).toBe(0);
     expect(info).toHaveBeenCalledWith(expect.stringContaining('analytics: suppressed on'));
+  });
+});
+
+describe('the Google Ads tag loads with the container (28 Dec 2026)', () => {
+  const ads = site.googleAdsId;
+
+  it('a paid visit: neither at parse time, both once the hero has painted', () => {
+    const r = run(`${PROD}/lp/office-cleaning/`, { ads, hero: true, readyState: 'complete' });
+    expect(r.gtagScripts()).toBe(0);
+    r.win.document.getElementById('hero')!.dispatchEvent(new r.win.Event('load'));
+    flush(r);
+    expect(r.gtmScripts()).toBe(1);
+    expect(r.gtagScripts()).toBe(1);
+  });
+
+  it('an unpaid visit: neither until the first interaction', () => {
+    const r = run(`${PROD}/office-cleaning/`, { ads, readyState: 'complete' });
+    expect(r.gtagScripts()).toBe(0);
+    r.win.document.getElementById('text')!.dispatchEvent(new r.win.Event('pointerdown', { bubbles: true }));
+    expect(r.gtmScripts()).toBe(1);
+    expect(r.gtagScripts()).toBe(1);
+  });
+
+  it('is not loaded twice on a page that loads it itself (/thank-you/)', () => {
+    const r = run(`${PROD}/thank-you/`, { ads, gtagInHead: true, readyState: 'complete' });
+    r.win.document.getElementById('text')!.dispatchEvent(new r.win.Event('pointerdown', { bubbles: true }));
+    expect(r.gtmScripts()).toBe(1);
+    expect(r.gtagScripts()).toBe(1);
+  });
+
+  it('is not loaded off the analytics hosts', () => {
+    const r = run('http://localhost:4321/lp/office-cleaning/?gclid=abc', { ads, readyState: 'complete' });
+    flush(r);
+    r.win.dispatchEvent(new r.win.Event('load'));
+    expect(r.gtagScripts()).toBe(0);
   });
 });
 

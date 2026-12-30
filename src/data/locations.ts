@@ -211,7 +211,7 @@ export const locations: Location[] = [
   },
   {
     slug: 'vaughan',
-    updated: '2026-11-07T17:56:48Z', // title cut to 60 characters (SEO re-audit, 7 Nov 2026)
+    updated: '2026-12-03T15:51:11Z', // Clarified product restrictions and disinfection scope
     name: 'Vaughan',
     region: 'Vaughan',
     focus:
@@ -268,8 +268,8 @@ export const locations: Location[] = [
           body: 'Coverage that a property manager or building owner can ask us to show before work starts.',
         },
         {
-          label: 'Products chosen for indoor air',
-          body: 'We use Armstrong ProSeries Green products, certified to UL ECOLOGO standards, which clean and disinfect without leaving a heavy fragrance behind.',
+          label: 'Products for your building',
+          body: 'Tell us about fragrance restrictions and approved products at the walkthrough. We’ll record routine cleaning tasks and any separate disinfection requirements in your written scope.',
         },
       ],
       ctaLabel: 'Schedule an On-Site Vaughan Consultation',
@@ -293,7 +293,7 @@ export const locations: Location[] = [
     landmarks: 'Markham Centre, the Highway 404 and 407 corridor, Unionville and the Woodbine–Steeles business area',
     mapQuery: 'Markham, Ontario, Canada',
     description:
-      'Office and commercial cleaning in Markham: corporate and tech offices, clinics and business-park units along Highway 7, 404 and 407. After hours, WSIB covered.',
+      'Office and commercial cleaning in Markham: tech and corporate offices, clinics and business parks in the 404 and 407 corridor. After hours, WSIB covered.',
     title: 'Office & Commercial Cleaning in Markham',
     h1: 'Office & Commercial Cleaning in Markham',
   },

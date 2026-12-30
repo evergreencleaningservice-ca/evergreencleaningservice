@@ -40,7 +40,7 @@ const dated: [string, string][] = [
   ['6-common-cleaning-products-that-you-should-never-mix-together', '2026-11-07'],
   ['commercial-cleaning-techniques-to-avoid', '2026-11-07'],
   ['day-night-which-is-the-best-routine-for-your-office', '2026-11-07'],
-  ['5-cleaning-products-you-should-have-in-your-office', '2026-11-06'],
+  ['5-cleaning-products-you-should-have-in-your-office', '2026-12-03'],
   ['5-easy-ways-to-keep-your-commercial-floor-clean', '2026-11-06'],
   ['a-cleaning-checklist-for-your-retail-store', '2026-11-06'],
   ['benefits-of-commercial-deep-cleaning-services', '2026-11-06'],
@@ -65,13 +65,14 @@ describe('posts changed in substance carry the date of that change (geo N8)', ()
   });
 
   it('every updatedDate comes after its pubDate and is not in the future', () => {
+    const today = new Date().toISOString().slice(0, 10);
     for (const f of fs.readdirSync(dir).filter((n) => n.endsWith('.md'))) {
       const slug = f.replace(/\.md$/, '');
       const u = updated(slug);
       if (!u) continue;
       const pub = front(slug).match(/^pubDate:\s*["']?([\d-]{10})/m)![1];
       expect(u > pub, slug).toBe(true);
-      expect(u <= '2026-11-13', slug).toBe(true);
+      expect(u <= today, slug).toBe(true);
     }
   });
 });

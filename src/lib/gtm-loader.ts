@@ -27,9 +27,10 @@ export function gtmLoaderScript(
   gtmId: string,
   hosts: readonly string[],
   productionHosts: readonly string[],
+  adsId = '',
 ): string {
   return `
-(function (w, d, s, l, i, hosts, production) {
+(function (w, d, s, l, i, hosts, production, ads) {
   w[l] = w[l] || [];
   if (hosts.indexOf(d.location.hostname) === -1) {
     if (w.console && console.info) console.info('analytics: suppressed on ' + d.location.hostname);
@@ -47,6 +48,14 @@ export function gtmLoaderScript(
     j.async = true;
     j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
     f.parentNode.insertBefore(j, f);
+    /* The Google Ads tag loads with the container (28 Dec 2026); its queued
+       gtag() commands run when it arrives. Skipped if the page loaded it. */
+    if (ads && !d.querySelector('script[src*="gtag/js?id=' + ads + '"]')) {
+      var g = d.createElement(s);
+      g.async = true;
+      g.src = 'https://www.googletagmanager.com/gtag/js?id=' + ads;
+      f.parentNode.insertBefore(g, f);
+    }
   }
   function paidVisit() {
     if (/[?&](gclid|gbraid|wbraid|gad_source)=/.test(d.location.search)) return true;
@@ -139,6 +148,6 @@ export function gtmLoaderScript(
   }
   if (d.readyState === 'complete') afterLoad();
   else w.addEventListener('load', afterLoad);
-})(window, document, 'script', 'dataLayer', ${JSON.stringify(gtmId)}, ${JSON.stringify(hosts)}, ${JSON.stringify(productionHosts)});
+})(window, document, 'script', 'dataLayer', ${JSON.stringify(gtmId)}, ${JSON.stringify(hosts)}, ${JSON.stringify(productionHosts)}, ${JSON.stringify(adsId)});
 `.trim();
 }

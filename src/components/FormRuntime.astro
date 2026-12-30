@@ -34,7 +34,7 @@
      two PPC landing pages. This file is now only what is specific to the
      site's own WPForms-shaped forms: which fields they have and what a
      confirmation looks like. */
-  import { fieldValue as value, wireLeadForm } from '../lib/lead-submit';
+  import { fieldValue as value, goToThankYou, wireLeadForm } from '../lib/lead-submit';
   import type { Dict } from '../lib/lead-submit';
 
   /* The address is four inputs on screen and one thing in the world. Composed
@@ -114,7 +114,10 @@
         page_url: location.href,
       }),
 
-      onSuccess: confirm,
+      /* A stored lead goes to /thank-you/, once GTM has delivered the
+         lead_form_submission tags, so the navigation cannot abort them. */
+      onSuccess: goToThankYou,
+      awaitTagDelivery: true,
       /* Mimics success without reporting a conversion. */
       onHoneypot: confirm,
       onError: (f, message) => fail(f, message),

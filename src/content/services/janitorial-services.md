@@ -8,7 +8,7 @@ h1: "Janitorial Services in Toronto and the GTA"
 # section went. "How a janitorial contract starts" went too: the shared
 # "How it works" block further down lists the same steps. The description
 # leads with the work instead of repeating the title's words.
-description: "Washrooms, kitchens, floors, trash and touch points cleaned on a fixed schedule in Toronto and the GTA, after hours, by the same crew."
+description: "Scheduled janitorial services in Toronto and the GTA: washrooms, kitchens, floors, trash and touch points cleaned after hours by the same crew."
 # 13 Nov 2026, SEO audit 11 Nov (geo N9, sxo S1): the opener had grown to
 # 419 characters. It keeps the definition, the morning result, the years and
 # the hours; the office address, the same-crew point and "without anyone
@@ -137,4 +137,4 @@ Evergreen Office Cleaning works from one office, at 243 Queen St W in Toronto, a
 
 ## Which cleaning products does Evergreen use?
 
-Evergreen Office Cleaning uses Armstrong Manufacturing's ProSeries Green line: products third-party certified to UL Environment (ECOLOGO) standards, fragrance-free and free of VOCs, chosen so they do not leave residue in the air your staff breathe. More on our [green cleaning products](/green-clean-products/) page.
+Evergreen Office Cleaning uses Armstrong Manufacturing's ProSeries Green line. Bring your approved product list and any fragrance restrictions to the walkthrough. Use our [cleaning product checklist](/green-clean-products/) to record which product goes on each surface and who approves substitutions.

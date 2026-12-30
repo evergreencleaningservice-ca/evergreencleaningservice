@@ -14,7 +14,7 @@ import { organizationGraph, serviceSchema } from '../src/lib/schema';
 
 type Node = Record<string, any>;
 
-const org = (organizationGraph() as Node)['@graph'].find((n: Node) => n['@type'] === 'ProfessionalService') as Node;
+const org = (organizationGraph() as Node)['@graph'].find((n: Node) => n['@type'] === 'LocalBusiness') as Node;
 const service = serviceSchema({ name: 'Office Cleaning', url: '/office-cleaning/' }) as Node;
 
 describe('areaServed typing', () => {

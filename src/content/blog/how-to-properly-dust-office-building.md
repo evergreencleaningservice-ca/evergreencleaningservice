@@ -88,6 +88,6 @@ Make sure you dust any other places where you think that dust could possibly acc
 
 Proper dusting is important not only to keeping your employees healthy and inspired but making a good impression with your valued clients. Paying attention to your surroundings will help improve every aspect of your business and boost brand image.
 
-For all of your commercial cleaning needs, [contact](/contact-us/) the team at [Evergreen Office Cleaning](/about-us/) and we’ll be happy to get rid of your dust!
+[Request a dusting walkthrough](/request-a-quote/) with [Evergreen Office Cleaning](/about-us/) to identify high ledges, hard-to-reach surfaces and areas that need attention between regular visits.
 
 High dusting of ledges, vents, light fixtures and ceilings is part of Evergreen's [building maintenance and floor care](/building-maintenance/) service for buildings across Toronto and the GTA.

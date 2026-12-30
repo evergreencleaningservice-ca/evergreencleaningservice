@@ -1,0 +1,52 @@
+---
+/**
+ * Three photographs with one line each (12 Dec 2026, client: "use relevant
+ * images where possible"). It breaks up the run of text cards between the
+ * form and the FAQs, and each picture illustrates a claim the page already
+ * makes — after-hours crews, floor care, work checked against the written
+ * scope — so nothing new is promised here.
+ *
+ * The site's own image sets, already on the image host. Lazy, because the
+ * band is well below the first screen. Empty alt text: the caption under
+ * each photo says what the picture would.
+ */
+const PHOTOS = [
+  { image: 'night-janitorial-crew-office-toronto', caption: 'After hours, once your staff have gone home' },
+  { image: 'carpet-extraction-boardroom-toronto', caption: 'Floors and carpets cared for on a schedule' },
+  { image: 'cleaning-quality-inspection-clipboard', caption: 'Checked against your written scope' },
+] as const;
+
+const SIZES = '(min-width: 941px) 360px, (min-width: 620px) 33vw, 100vw';
+const srcset = (base: string, ext: string) =>
+  [480, 768].map((w) => `/images/${base}-${w}.${ext} ${w}w`).join(', ');
+---
+
+<section class="lpx-section lpx-photo-band" aria-label="Our crews at work">
+  <div class="lpx-wrap">
+    <ul class="lpx-photos">
+      {
+        PHOTOS.map((p) => (
+          <li>
+            <figure>
+              <picture>
+                <source type="image/avif" srcset={srcset(p.image, 'avif')} sizes={SIZES} />
+                <source type="image/webp" srcset={srcset(p.image, 'webp')} sizes={SIZES} />
+                <img
+                  src={`/images/${p.image}-480.jpg`}
+                  srcset={srcset(p.image, 'jpg')}
+                  sizes={SIZES}
+                  alt=""
+                  width="768"
+                  height="512"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
+              <figcaption>{p.caption}</figcaption>
+            </figure>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

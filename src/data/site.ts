@@ -44,6 +44,9 @@ export const site = {
      Ads, GA4, Microsoft UET, conversion linker — is configured inside the
      container, not here. See src/components/GoogleTagManager.astro. */
   gtmId: 'GTM-5W69BTJQ',
+  /* The client's Google Ads tag, added in the head of every public page on
+     5 Dec 2026, alongside the container. See src/components/GoogleAdsTag.astro. */
+  googleAdsId: 'AW-18472921801',
   /* Hostnames the GTM container may load on. Anything else — a local dev
      server, a *.workers.dev URL, a branch preview — loads nothing at all.
      This is the only guard; see src/components/GoogleTagManager.astro.
@@ -124,6 +127,34 @@ export const captcha = {
     /** Its matching secret. Published by Google, so not a credential. */
     testSecretKey: '6LeIxAcTAAAAAGG-vFI1TnRWxMZNFuojJ4WifJWe',
     verifyUrl: 'https://www.google.com/recaptcha/api/siteverify',
+    /**
+     * INVISIBLE reCAPTCHA v3, on the paid landing pages only (12 Dec 2026,
+     * client: no checkbox on the paid forms).
+     *
+     * v3 is a different key TYPE from the v2 checkbox key above: a v2 key
+     * cannot run v3 and vice versa, so it needs its own pair, registered in
+     * the reCAPTCHA admin console as "Score based (v3)" for
+     * evergreencleaningservice.ca. Until one exists the landing pages keep the
+     * checkbox (SpamGuard falls back), so nothing breaks in the meantime.
+     *
+     *   build   PUBLIC_RECAPTCHA_V3_SITE_KEY=<v3 site key>
+     *   Worker  wrangler secret put RECAPTCHA_V3_SECRET
+     *
+     * Google publishes no v3 test pair, so staging needs the real key with
+     * stage.evergreencleaningservice.ca (a subdomain, covered) — and
+     * localhost added in the console for local testing.
+     */
+    v3: {
+      /** The `action` the page requests and the Worker insists on. */
+      action: 'quote_request',
+      /**
+       * Lowest score accepted, 0.0 (bot) to 1.0 (person). 0.5 is Google's
+       * documented starting point. A refused lead sees the email-and-phone
+       * fallback in the form's error summary, so a false positive can still
+       * reach the business.
+       */
+      minScore: 0.5,
+    },
   },
 } as const;
 
@@ -210,13 +241,15 @@ export const nap = {
   latitude: 43.65019,
   longitude: -79.38856,
   mapUrl: 'https://maps.google.com/?cid=15602716773318351983',
-  /**
-   * Other names the business is known by. The site, the schema and the
-   * Google listing say "Evergreen Office Cleaning"; the domain, the old logo,
-   * the social profiles and reviewers say "Evergreen Cleaning Service(s)".
-   * Naming both lets a search engine join them into one business.
-   */
-  alternateNames: ['Evergreen Cleaning Service', 'Evergreen Cleaning Services'],
+  /* The same listing's "write a review" box, by its Place ID (27 Nov 2026).
+     ChIJ-1EamtnN1IkRb1yrFD38h9g was read from the Maps page that mapUrl
+     opens; its feature id 0x...:0xd887fc3d14ab5c6f is cid 15602716773318351983,
+     so the two point at one listing. /review/ redirects here
+     (scripts/redirects.mjs), so the short address can go in emails and on
+     invoices and still be repointed later. */
+  reviewUrl: 'https://search.google.com/local/writereview?placeid=ChIJ-1EamtnN1IkRb1yrFD38h9g',
+  // Only the documented former trading name belongs in business markup.
+  alternateNames: ['Evergreen Cleaning Service'],
   /* No priceRange: the client has not confirmed price guidance (decision
      D-D), and "$$" was a guess. */
 } as const;

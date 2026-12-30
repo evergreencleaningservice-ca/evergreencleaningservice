@@ -99,7 +99,7 @@ const SIZES = '(min-width: 992px) 720px, calc(100vw - 32px)';
       <header class="entry-header">
         <h1 class="entry-title">{title}</h1>
         <p class="post-date">
-          Published <time datetime={pubDate.toISOString().slice(0, 10)}>{longDate(pubDate)}</time>
+          <time datetime={pubDate.toISOString().slice(0, 10)}>{longDate(pubDate)}</time>
           {' '}by {author ? <>{authorUrl ? <a href={authorUrl}>{author.name}</a> : author.name}, {author.jobTitle}</> : site.name}
           {updatedDate && (
             <>

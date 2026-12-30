@@ -29,6 +29,11 @@ const REQUIRED = [
     captcha.provider === 'turnstile' ? 'TURNSTILE_SECRET' : 'RECAPTCHA_SECRET',
     'captcha verification; without it /api/submit-lead answers 503',
   ],
+  /* Only when the landing pages are built with invisible v3: their forms
+     send v3 tokens, which only this secret verifies. */
+  ...(captcha.provider === 'recaptcha' && process.env.PUBLIC_RECAPTCHA_V3_SITE_KEY
+    ? [['RECAPTCHA_V3_SECRET', 'invisible reCAPTCHA v3 on the landing pages; without it their forms answer 503']]
+    : []),
 ];
 
 const OPTIONAL = [

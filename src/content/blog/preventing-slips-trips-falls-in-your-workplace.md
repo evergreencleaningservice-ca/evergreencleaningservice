@@ -77,3 +77,5 @@ Changes in weather can also change the traction on outdoor surfaces significantl
 • Clean surfaces to eliminate spills.  
 • Go for moisture-absorbent mats with slanted edges in entrances.  
 • Go for appropriate mats or rugs in kitchen areas
+
+For a review of your entrances and floor care schedule, [request a workplace cleaning walkthrough](/request-a-quote/). Show the crew where water collects during rain or snow.

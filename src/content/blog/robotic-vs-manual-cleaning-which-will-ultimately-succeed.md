@@ -53,6 +53,6 @@ The realistic future is not robots or people but both: machines for the repetiti
 
 ![Gloved hand wiping a white surface with a green cloth](/images/eco-friendly-surface-cleaning-green-cloths.jpg)
 
-At [Evergreen](/about-us/), our crews use modern equipment (sealed HEPA vacuums, microfibre systems, [auto-scrubbers and burnishers](/floor-stripping-waxing/)) on a written scope set for your building. [Contact us](/contact-us/) to talk about yours.
+At [Evergreen](/about-us/), our crews match equipment to the space. [Request a floor care walkthrough](/request-a-quote/) to identify where [auto-scrubbers and burnishers](/floor-stripping-waxing/) can fit and where the crew will need to work by hand.
 
 For warehouses and other large floors, Evergreen's [industrial cleaning](/industrial-cleaning/) combines machine scrubbing with a crew for the edges and everything else.

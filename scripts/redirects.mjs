@@ -24,6 +24,7 @@ import {
   wildcardRedirects,
   bothSlashSpellings,
 } from '../src/data/redirects.ts';
+import { nap } from '../src/data/site.ts';
 
 const uploadRedirects = JSON.parse(
   fs.readFileSync(path.resolve('src/data/upload-redirects.json'), 'utf8')
@@ -80,6 +81,15 @@ section('Archive pages the consolidation removed', bothSlashSpellings(removedArc
    pages sitemap rather than 404ing. */
 section('Sitemap split', [{ from: '/sitemap-0.xml', to: '/sitemap-pages-0.xml' }]);
 
+/* The review shortcut (27 Nov 2026): /review/ opens Google's "write a review"
+   box for the business listing, so a review request can carry one short,
+   memorable address. A 302, not a 301: it is a pointer to an outside page
+   that may change (a new Place ID, another review site), and a permanent
+   redirect would be cached by browsers. /reviews/ (the page) is unaffected. */
+lines.push('# Review shortcut, to the Google Business Profile');
+for (const from of ['/review/', '/review']) lines.push(`${from} ${nap.reviewUrl} 302`);
+lines.push('');
+
 /* Every page this build serves, spelled without its trailing slash. Without a
    rule, Cloudflare's asset router answers `/about-us` with a 307 to
    `/about-us/`: temporary, so links to the slash-less spelling pass no signal
@@ -100,16 +110,15 @@ const walk = (dir) => {
 };
 walk(dist);
 
-/* A rule whose source is a built root-level page would shadow it: the asset
+/* A rule whose source is a built page would shadow it: the asset
    router reads this file before it looks for a file, so the page could never
    be served, or would loop onto itself. The URL move of 13 Nov 2026 turned
    five legacy sources into live pages (/office-cleaning/ and four more), and
    the root is shared by posts, pages and the service and industry pages, so
-   this stops the build on the next one rather than shipping it. Root level
-   only for now: three /tag/<tag>/page/N/ rules already shadow archive pages
-   that came back, which is a separate fix. */
+   this stops the build on the next one rather than shipping it. Include
+   nested archives too: a retired tag page can return as new posts are added. */
 const shadowed = pagePaths
-  .filter((p) => p.split('/').length === 2 && taken.has(`${p}/`))
+  .filter((p) => taken.has(`${p}/`))
   .map((p) => `${p}/`);
 if (shadowed.length) {
   console.error(`redirects: these sources are built pages, so their rules would shadow them:\n  ${shadowed.join('\n  ')}`);
@@ -121,6 +130,21 @@ section(
     .filter((p) => !p.startsWith('/admin') && !taken.has(p))
     .sort()
     .map((p) => ({ from: p, to: `${p}/` }))
+);
+/* Every page spelled with its file name, `/about-us/index.html` and the
+   homepage's `/index.html`. Without a rule the asset router answers with a
+   307 to the directory: temporary, so a link written that way passes no
+   signal (SEO check, 20 Nov 2026). The rule matches the requested path only,
+   so serving `/` from dist/index.html does not trip it. Pages that a rule
+   above already sends elsewhere are skipped, so nothing takes two hops. */
+section(
+  'Pages, index.html spelling to the canonical one',
+  [{ from: '/index.html', to: '/' }].concat(
+    pagePaths
+      .filter((p) => !p.startsWith('/admin') && !p.startsWith('/eg-live-post-shell') && !taken.has(`${p}/index.html`) && !taken.has(`${p}/`))
+      .sort()
+      .map((p) => ({ from: `${p}/index.html`, to: `${p}/` })),
+  )
 );
 /* Wildcards are NOT expanded: a splat already matches both spellings, and a
    duplicated rule here would shadow the one below it. */
