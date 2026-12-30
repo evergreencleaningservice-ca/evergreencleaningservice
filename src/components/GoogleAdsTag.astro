@@ -16,12 +16,20 @@
  * by having both. Both write to the one `dataLayer`, which is how Google
  * documents gtag and GTM coexisting.
  *
- * NOT DEFERRED. Unlike the container, this loads at parse time (`async`, so
- * it never blocks rendering), because the client wants it in the head of
- * every page as written and Google's tag checks look for it there.
+ * DEFERRED SINCE 28 DEC 2026, with the container. At parse time gtag.js
+ * (about 190 KB, 0.4 s of main-thread work on a mid-range phone) ran beside
+ * the hero image on every page: the weekly checks of 7-28 Dec measured
+ * Lighthouse mobile 78-87 against 97-99 with the tag blocked. Only the stub
+ * below stays in the head; gtag.js itself is inserted by the GTM loader
+ * (src/lib/gtm-loader.ts) when it inserts gtm.js: after the hero has painted
+ * on a paid visit, at the first interaction or 15 s after load otherwise.
+ * The `config` command is queued in the dataLayer and sent when gtag.js
+ * arrives, so the tag still reports every page it loads on.
  *
- * The script element is unconditional so the tag is detected on every page;
- * the `config` call, which is what sends anything, runs only on
+ * /thank-you/ is the exception: it loads gtag.js at once, so the conversion
+ * is sent even if the visitor closes the page straight away.
+ *
+ * The `config` call, which is what sends anything, runs only on
  * `site.analyticsHosts`, the same guard the container uses, so a dev server
  * or a *.workers.dev preview reports nothing to the account.
  */
@@ -37,9 +45,6 @@ const init =
 
 {
   id && (
-    <Fragment>
-      <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${id}`}></script>
-      <script is:inline set:html={init} />
-    </Fragment>
+    <script is:inline set:html={init} />
   )
 }

@@ -19,7 +19,7 @@
  * anything.
  */
 import LandingLayout from '../layouts/LandingLayout.astro';
-import { nap } from '../data/site';
+import { nap, site } from '../data/site';
 import { REPLY_PROMISE } from '../data/landing';
 import { pageTitle } from '../lib/title';
 
@@ -45,6 +45,11 @@ import { pageTitle } from '../lib/title';
   description="Your quote request has been received. Our account executive will be in touch shortly."
 >
   <Fragment slot="head">
+    {/* gtag.js loads at once here, unlike the rest of the site (28 Dec 2026,
+        see GoogleAdsTag.astro), so the conversion below is sent even if the
+        visitor leaves straight away. The GTM loader sees it and does not
+        load it a second time. */}
+    <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${site.googleAdsId}`}></script>
     <Fragment set:html={`<!-- Event snippet for Submit lead form (LP) conversion page -->`} />
     <script is:inline>
       gtag('event', 'conversion', {'send_to': 'AW-18472921801/gu9jCLqh74sdEMnVyehE'});

@@ -185,7 +185,7 @@ const gtmId = site.gtmId;
    The loader text is built in src/lib/gtm-loader.ts (moved there in the SEO
    re-audit, 7 Nov 2026) so that tests/gtm-loader.test.ts can run the exact
    bytes this component writes in a DOM. */
-const loader = gtmLoaderScript(gtmId, site.analyticsHosts, PRODUCTION_HOSTS);
+const loader = gtmLoaderScript(gtmId, site.analyticsHosts, PRODUCTION_HOSTS, site.googleAdsId);
 ---
 
 {
