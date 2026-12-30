@@ -205,16 +205,17 @@ describe('the quote form', () => {
     expect(forms).toHaveLength(1);
   });
 
-  it.each(PAGES)('$name asks the four required questions', ({ name }) => {
+  it.each(PAGES)('$name asks the five required questions', ({ name }) => {
     const form = leadForm(name);
     for (const spec of FIELDS) {
       const tag = control(form, spec.name);
       expect(tag, `${name}: missing ${spec.name}`).not.toBeNull();
       expect(new RegExp(`\\brequired(?=[\\s/>=])`, 'i').test(tag!)).toBe(spec.required);
     }
-    /* Four since 27 Nov 2026 (client): name, business, email and city. It
-       was eight from 22 Oct, with a four-box address and a required phone. */
-    expect(questionRequiredCount(form)).toBe(4);
+    /* Five since 4 Dec 2026 (client): name, business, email, city and the
+       service. Four from 27 Nov; eight from 22 Oct, with a four-box address
+       and a required phone. */
+    expect(questionRequiredCount(form)).toBe(5);
   });
 
   it.each(PAGES)('$name asks for none of the fields nothing on this site asks for', ({ name }) => {
