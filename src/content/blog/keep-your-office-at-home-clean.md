@@ -6,6 +6,7 @@ title: "Keep Your Office at Home Clean"
 seoTitle: "Home Office Cleaning: 3 Simple Tips"
 description: "Keeping a home office clean: cleaning products within reach, a filing system that keeps paper off the desk, and when to get help."
 pubDate: 2021-02-26
+updatedDate: 2026-12-30
 image: "/images/blog-home-office-cleaning-feature.jpg"
 imageAlt: "Gloved hand wiping a laptop keyboard"
 tags: ["cleaning", "office"]
@@ -19,7 +20,7 @@ Working from home can be challenging, especially when you don’t have a clean a
 
 ### Make Sure Cleaning Products Are Easy to Access
 
-It’s likely that you’ll use [cleaning products](/5-cleaning-products-you-should-have-in-your-office/) more regularly if they are in your line of sight. For example, if you have cleaning wipes on your desk, you will find yourself using them to wipe down your computer screen and other surfaces when you have a few minutes. This can help prevent too much dust from building up. If you need a moment to recharge during your workday, you might want to take a quick break and tidy up your office.
+It’s likely that you’ll use [cleaning products](/5-cleaning-products-you-should-have-in-your-office/) more regularly if they are in your line of sight. For example, if you have cleaning wipes on your desk, you will find yourself using them to wipe down the desk and other hard surfaces when you have a few minutes. Use a dry microfibre cloth on screens unless the maker says a wipe is safe. This can help prevent too much dust from building up. If you need a moment to recharge during your workday, you might want to take a quick break and tidy up your office.
 
 ### Have A System for Filing Your Papers
 
@@ -27,8 +28,8 @@ It’s not necessary for an office to be cluttered with papers. Instead, you may
 
 ### Don’t Be Afraid to Get Help
 
-If your schedule is jam-packed, you may not have any time left over for cleaning. If this is the case for you, it is a good idea to work with a cleaning service. You can schedule periodic cleanings so that your office stays tidy even when you can’t clean it yourself. You don’t necessarily have to hire cleaners year-round; you can opt to bring them in during your busy season and clean your office on your own the rest of the year. Working with a cleaning company will allow you to maintain your office even when you have deadlines to meet.
+If your schedule is jam-packed, you may not have any time left over for cleaning. If this is the case for you, it is a good idea to work with a residential cleaning service. You can schedule periodic cleanings so that your office stays tidy even when you can’t clean it yourself. You don’t necessarily have to hire cleaners year-round; you can opt to bring them in during your busy season and clean your office on your own the rest of the year. Working with a cleaning company will allow you to maintain your office even when you have deadlines to meet.
 
-_**If you are searching for dependable cleaners in the Toronto area, you may want to take a closer look at [Evergreen Office Cleaning](/about-us/). We have extensive experience with office cleaning. If you reach out to us, we will be happy to tell you more about our services. If you can’t keep up with your office on your own, hiring cleaners is the smartest thing that you can do.**_
+[Evergreen Office Cleaning](/about-us/) cleans commercial premises only, so we do not clean home offices.
 
 When the business outgrows the spare room and moves into an office, Evergreen's [office cleaning](/office-cleaning/) service covers workplaces across Toronto and the GTA.

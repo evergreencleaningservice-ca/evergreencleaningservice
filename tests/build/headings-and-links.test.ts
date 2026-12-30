@@ -465,7 +465,8 @@ describe('the blog consolidation (SEO audit H7, 30 Oct 2026)', () => {
   });
 
   it('leaves a post that was not revised without an updated date', () => {
-    const html = read('how-to-properly-dust-office-building/index.html');
+    // Was the dusting post until it was corrected on 30 Dec 2026.
+    const html = read('office-cleaning-checklist/index.html');
     expect(html).not.toContain('Updated <time');
     expect(html).not.toContain('article:modified_time');
   });

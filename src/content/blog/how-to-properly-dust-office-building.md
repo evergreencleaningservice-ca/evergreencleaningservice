@@ -2,12 +2,13 @@
 title: "How to Properly Dust an Office Building"
 description: "How to dust an office building properly: what dust is, the equipment to use, how often to dust, and the top-to-bottom order that keeps it down."
 pubDate: 2020-10-31
+updatedDate: 2026-12-30
 image: "/images/blog-office-dusting-method-feature.jpg"
 imageAlt: "Duster cleaning a keyboard on a desk"
 tags: ["commercial-office-cleaning", "dust", "dusting"]
 ---
 
-Dusting is one of those tasks that never seems to be completed. Once you have gone over the entire area, it seems you could sometimes begin again. The best way to approach the task of dusting is with a better understanding of the nature of the problem. This will allow you to properly train your staff in the fine art dust collection and removal.
+Dusting is one of those tasks that never seems to be completed. Once you have gone over the entire area, it seems you could sometimes begin again. The best way to approach the task of dusting is with a better understanding of the nature of the problem. This will allow you to properly train your staff in dust collection and removal.
 
 **At a glance:**
 
@@ -16,7 +17,7 @@ Dusting is one of those tasks that never seems to be completed. Once you have go
 - How often should you dust?
 - Proper Dusting Protocol
 
-Remember that total dust removal is essential to building a clean and hygienic work environment.
+No office stays dust-free. The aim is to remove dust on a regular schedule, before it builds up.
 
 ## What is dust?
 
@@ -30,9 +31,9 @@ The most common constituents of dust include pollen, dirt, soil, soot, hair, fab
 
 Dusting must be carried out in every office building and in every work environment. Most importantly, a dusty environment looks sloppy and shabby.
 
-It is also a risk for the health of those within the office building and can effectively prevent “sick office syndrome”. A clean office leaves a good impression on clients and business associates as well as helps promote pride and improved productivity in office workers.
+Dust can also bother people with allergies or asthma. A clean office leaves a good impression on clients and business associates and helps staff take pride in where they work.
 
-One of the most important reasons that keeping an office space regularly dusted is to improve environmental safety. Accumulated dust is easily transmitted to the fingers, hands, eyes and mouth and can lead to sickness and allergic reactions. In addition to soiling hands, accumulated dust can also soil clothing, important papers and begin to deteriorate costly electronic equipment. Airborne dust particles can also spread infection and disease.
+Accumulated dust transfers easily to hands, clothing and important papers, and it can clog the vents of electronic equipment.
 
 ## Cleaning Equipment You Will Need to Dust an Office Building
 
@@ -58,9 +59,13 @@ Personal protection equipment – safety goggles, face-mask, gloves, etc.
 
 ## How often should you dust?
 
-Dusting should be done as often as needed depending on the measure of dust that is brought into the environment. But you should dust no less than once a week. Sides of desks and cabinets as well as doors and some walls can be dusted bi-weekly.
+Dust the surfaces people use and see at least once a week, and high or hard-to-reach surfaces monthly to quarterly. Dusty sites, such as offices beside construction, need more.
 
-Divide the room into 2 sections, everything that is above eye level or below knee level should be dusted once every week. Everything in between this margin, should be dusted every week.
+- **Every week:** cleared desks, filing cabinets, window sills, accessible ledges and the tops of partitions.
+- **Every two weeks:** the sides of desks and cabinets, doors, and walls that collect dust.
+- **Monthly to quarterly:** vents, light fixtures, the tops of tall cabinets, ceiling corners and blinds.
+
+These are starting points. Our [office cleaning checklist](/office-cleaning-checklist/) places them alongside the other daily, weekly and monthly tasks.
 
 ![Extendable duster cleaning a ceiling corner](/images/fall-high-dusting-office-ceiling.jpg)
 
@@ -86,7 +91,7 @@ As you make your way down corridors and hallways, make sure you dust any and all
 
 Make sure you dust any other places where you think that dust could possibly accumulate, including picture frames, cabinet handles, sides of desks, baseboards, light fixtures, etc.
 
-Proper dusting is important not only to keeping your employees healthy and inspired but making a good impression with your valued clients. Paying attention to your surroundings will help improve every aspect of your business and boost brand image.
+Regular dusting keeps an office comfortable for the people who work in it and presentable to the clients who visit.
 
 [Request a dusting walkthrough](/request-a-quote/) with [Evergreen Office Cleaning](/about-us/) to identify high ledges, hard-to-reach surfaces and areas that need attention between regular visits.
 

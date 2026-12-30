@@ -271,16 +271,17 @@ come from `src/data/site.ts` so they exist in exactly one place.
 
 This port is not a complete reproduction of the live site. Outstanding items:
 
-1. **The copy is from an Internet Archive snapshot, not the live site.** The origin
-   (`www.evergreencleaningservice.ca`) blocks automated access at the firewall, so every page
-   here was recovered from the Wayback Machine. The captures are not all from the same date:
+1. **The original copy came from an Internet Archive snapshot of the old WordPress site.** This
+   is history, not the state of the live site: www.evergreencleaningservice.ca now runs from this
+   repository and is open to search and AI crawlers (checked 30 December 2026). The old WordPress
+   host blocked automated access at its firewall during the port, so its pages were recovered
+   from the Wayback Machine. The captures are not all from the same date:
    the homepage, `/about-us/`, `/contact-us/` and the news archive come from **8 April 2025**;
    most blog posts from 2024 captures; the current `/services/…` pages from **2024** captures
    (except `/services/office-cleaning/`, captured **October 2025**); and the older service
    URLs (`/office-cleaning/`, `/commercial-cleaning/`, `/industrial-cleaning/`,
    `/emergency-service/`) only exist as **October 2019** captures. Anything the client
-   changed on the live site after its page's capture date is not reflected here and should be
-   checked against the real site before launch.
+   changed on the old site after its page's capture date was not carried over by the port.
 
 2. **Two forms still go nowhere, and the captcha keys are published test keys.** The quote and
    contact forms post to `/api/submit-lead` behind invisible Cloudflare Turnstile, but the

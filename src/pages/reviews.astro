@@ -69,6 +69,11 @@ const cards = [...reviews]
 >
   <section class="rv" aria-labelledby="rv-title">
     <h2 id="rv-title">What clients say on Google</h2>
+    <p class="rv-intro">
+      These are Google reviews of Evergreen Office Cleaning, a commercial cleaning company in
+      Toronto, from clients who hired it for regular office cleaning, deep cleans and one-off work.
+      The newest come first, each with its date.
+    </p>
     <ul class="rv-list">
       {
         cards.map((r) => (
@@ -195,6 +200,10 @@ const cards = [...reviews]
   .rv h2,
   .rv-form-title {
     margin: 0 0 1.25rem;
+  }
+
+  .rv-intro {
+    margin: 0 0 1.5rem;
   }
 
   .rv-list {

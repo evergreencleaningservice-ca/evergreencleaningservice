@@ -5,8 +5,9 @@ seoTitle: "Office Cleaning Services in Toronto & the GTA"
 description: "Office cleaning in Toronto and the GTA: nightly, a few evenings a week or weekly, by the same crew. Free walkthrough; we reply in 2 hours, Mon–Fri 7am–6pm."
 # The definition lives only under "What is office cleaning?" below; the
 # summary repeated it almost word for word (SEO re-audit, 7 Nov 2026, GEO N4),
-# so it is now the offer in one line.
-summary: "Nightly, a few evenings a week or weekly cleaning for Toronto and GTA offices, by a team assigned to your building, with one account executive to call when something needs to change. It starts with a free walkthrough."
+# so it is the offer, not the definition. Since 30 Dec 2026 it names the company
+# and the service, so the opening makes sense when quoted on its own.
+summary: "Evergreen Office Cleaning provides recurring office cleaning in Toronto and the GTA, nightly, a few evenings a week or weekly. A team is assigned to your building, with one account executive to call when something needs to change. It starts with a free walkthrough."
 image: "/images/office-backpack-vacuum-toronto.jpg"
 imageAlt: "Vacuum cleaner being used on an office floor"
 fitHeading: "Who it is for"

@@ -48,6 +48,13 @@ const dated: [string, string][] = [
   ['cleaning-protocols-for-daycares-and-schools', '2026-11-06'],
   ['preventing-slips-trips-falls-in-your-workplace', '2026-11-06'],
   ['robotic-vs-manual-cleaning-which-will-ultimately-succeed', '2026-11-06'],
+  // 30 Dec 2026 (GEO analysis): factual corrections to the six oldest posts.
+  ['how-to-properly-dust-office-building', '2026-12-30'],
+  ['ask-the-office-cleaners-cleaning-break-rooms', '2026-12-30'],
+  ['how-to-keep-your-office-fridge-clean', '2026-12-30'],
+  ['5-cleaning-tips-to-help-make-your-office-relocation-seamless', '2026-12-30'],
+  ['keep-your-office-at-home-clean', '2026-12-30'],
+  ['office-layout-tips-to-make-cleaning-easier-and-faster', '2026-12-30'],
   // Dated before this pass, unchanged by it.
   ['areas-in-your-office-where-germs-are-likely-hiding', '2026-11-06'],
   ['commercial-cleaning-air-quality', '2026-11-06'],
@@ -83,8 +90,6 @@ describe('link-only and wording-only edits set no date (geo N8)', () => {
     'commercial-cleaning-quote-checklist',
     'how-often-should-an-office-be-cleaned',
     'seasonal-office-cleaning-checklist',
-    'ask-the-office-cleaners-cleaning-break-rooms',
-    'how-to-keep-your-office-fridge-clean',
   ])('%s has no updatedDate', (slug) => {
     expect(updated(slug)).toBeUndefined();
   });
